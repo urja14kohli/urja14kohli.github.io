@@ -2,7 +2,7 @@
 export const profile = {
   name: 'Urja Kohli',
   /** Shown under the name. */
-  affiliation: 'MS&E @ Stanford · CS @ IITM · Robotics @ IGDTU',
+  affiliation: 'Management Science & Engineering @ Stanford',
   role: 'Graduate Researcher, CHARM Lab · Stanford Robotics Center',
   /** Optional headshot in public/media/, e.g. 'media/urja.jpg'. Leave empty to hide. */
   photo: '',
