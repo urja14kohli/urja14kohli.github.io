@@ -8,6 +8,7 @@ export const profile = {
   photo: '',
   links: [
     { label: 'Email', icon: 'email', href: 'mailto:urja@stanford.edu' },
+    { label: 'Google Scholar', icon: 'scholar', href: 'https://scholar.google.com/citations?user=eRdDKfAAAAAJ&hl=en' },
     { label: 'GitHub', icon: 'github', href: 'https://github.com/urja14kohli' },
     { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/urja-kohli04/' },
   ] as const,
