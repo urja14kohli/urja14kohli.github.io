@@ -36,7 +36,6 @@ export const now: { k: string; v: string }[] = [
   { k: 'Research', v: 'Clinical motion capture with Stanford Neurosurgery × CHARM Lab, from Jan 2027' },
   { k: 'Writing', v: 'IROS 2027 submission on tracking human motion under clothing' },
   { k: 'Interests', v: 'Robot manipulation, wearable sensing, human motion, embodied AI' },
-  { k: 'Looking for', v: 'Summer 2027 internships in robotics, hardware and AI' },
 ]
 
 export const news: { when: string; text: string }[] = [
