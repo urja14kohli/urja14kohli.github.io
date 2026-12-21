@@ -25,8 +25,18 @@ export type Paper = {
 const m = (path: string) => `${import.meta.env.BASE_URL}media/${path}`
 
 export const about = [
-  'I’m a master’s student in Management Science and Engineering at Stanford. I work in Prof. Allison Okamura’s CHARM Lab at the Stanford Robotics Center on human motion capture: measuring how people move when clothing hides the joints we want to track. From January 2027 I’m building motion capture and data pipelines with Stanford Neurosurgery to assess neurological state from patient kinematics and video.',
-  'Before Stanford I studied Mechatronics Engineering in Delhi, where I led a six-person team that built a voice-controlled, tendon-driven bionic hand. I also co-founded Sonetz, a B2B LLM platform that shipped four agentic products to 15 enterprise clients. I like problems where sensors, mechanisms and learned models have to work together on real people.',
+  'I’m interested in how people move, and in building machines that can keep up with them. At Stanford I study Management Science and Engineering and spend most of my time in Allison Okamura’s CHARM Lab, where I’ve been working out how to track someone’s arms while they pull on a shirt. It sounds simple until the fabric swallows every marker you put on them.',
+  'In January I start on a project with Stanford Neurosurgery that takes the same toolkit into the clinic: reading how patients move, through video and wearable sensors, for clues about their neurological state.',
+  'I got into all this through a bionic hand. As an undergrad in Delhi, a small team of us built a 3D-printed hand you control by talking to it, and I’ve been hooked ever since on the gap between a robot that works on the bench and one that’s actually useful to a person. Along the way I co-founded a company building AI agents for businesses, which taught me as much about shipping things as any lab has.',
+  'Lately I’ve been playing with robot arms (one of them plays chess) and coding agents. If any of this overlaps with what you’re working on, I’d love to hear from you.',
+]
+
+/** The "Now" panel beside the intro. */
+export const now: { k: string; v: string }[] = [
+  { k: 'Research', v: 'Clinical motion capture with Stanford Neurosurgery × CHARM Lab, from Jan 2027' },
+  { k: 'Writing', v: 'IROS 2027 submission on tracking human motion under clothing' },
+  { k: 'Interests', v: 'Robot manipulation, wearable sensing, human motion, embodied AI' },
+  { k: 'Looking for', v: 'Summer 2027 internships in robotics, hardware and AI' },
 ]
 
 export const news: { when: string; text: string }[] = [
@@ -41,27 +51,27 @@ export const research: Entry[] = [
     when: '2027–',
     title: 'Clinical motion capture',
     sub: 'Research Assistant · Stanford Neurosurgery × CHARM Lab',
-    text: 'Building full-stack motion capture and data pipelines to assess neurological state from kinematics and video of patients, and improving BLE interfaces and multi-sensor synchronization to scale capture throughput in active clinical settings.',
+    text: 'Turning video and wearable-sensor recordings of patients into measures of neurological state, and making the capture setup fast and reliable enough to keep up with a busy clinic.',
   },
   {
     when: '2026',
     title: 'Zipper Robot: human motion under clothing',
     sub: 'ML Research Engineer · CHARM Lab, Stanford Robotics Center',
-    text: 'Built a 13-camera OptiTrack pipeline with a custom 25-marker upper-body skeleton, synced it with IMUs, and validated markerless OpenCap against it (r up to 0.96 for shoulder elevation, 23 to 32° off on elbow and shoulder angles). Presented to Stanford and the UPenn GRASP Lab; an IROS 2027 submission is in preparation.',
+    text: 'How do you track someone’s arms when their sleeves are hiding them? We tried optical markers, phone video and IMUs, and ended up redesigning the garment itself: a thin tulle top lets the cameras see straight through to the markers. Phone-based tracking came close on shoulder motion (r up to 0.96) but missed elbow and shoulder angles by 23 to 32°. We shared the results with Stanford and the UPenn GRASP Lab, and a paper for IROS 2027 is in the works.',
     project: 'zipper-robot',
   },
   {
     when: '2025–26',
     title: 'Voice-actuated bionic hand',
-    sub: 'Project Lead, undergraduate capstone · Delhi',
-    text: 'A 3D-printed, tendon-driven hand designed from anthropometric data, actuated by servos on an Arduino and driven by a voice-command classifier (TF-IDF + linear SVM) that reached 94% accuracy on 1,000+ commands.',
+    sub: 'Undergraduate capstone · Delhi',
+    text: 'A 3D-printed, tendon-driven hand you control by voice. You say what you want in plain words and a small text classifier works out which grip you meant; it got 94% of more than a thousand test commands right. Sizing it from real hand measurements turned out to matter as much as the electronics.',
     project: 'bionic-hand',
   },
   {
     when: '2022–24',
-    title: 'Field sensing for hybrid paddy and fish farming',
-    sub: 'Research Lead · Council of Scientific and Industrial Research (CSIR), New Delhi',
-    text: 'Built a field sensing and control system with continuous soil pH, moisture, temperature and dissolved-oxygen monitoring plus automated valve control, deployed in trench-based trials across the Yamuna plains. Over consecutive growing cycles the hybrid model delivered 4× higher fish yield than mono-crop baselines.',
+    title: 'Sensing for hybrid paddy and fish farms',
+    sub: 'Research Lead · Council of Scientific and Industrial Research (CSIR)',
+    text: 'Sensors and automated valves out in real fields along the Yamuna, testing whether rice and fish can be farmed in the same plot. Across consecutive growing cycles, the hybrid plots produced four times the fish yield of single-crop ones.',
   },
 ]
 
@@ -70,7 +80,7 @@ export const papers: Paper[] = [
     venue: 'Key Engineering Materials, Vol. 1058 · 2026',
     title: 'Systematic Review of Anthropomorphic 3D Printed Bionic Hands',
     authors: ['Urja Kohli', 'Shagata Chanda', 'Kritika Gandhi', 'Charu Nigam', 'Aditi Surya Kamal', 'Pooja Bhati'],
-    note: 'Reviews materials and actuation for low-cost anthropomorphic hands; PLA–TPU blends dominate, and small servos can grip without overheating.',
+    note: 'What the field has learned about building cheap, human-like prosthetic hands: most use PLA blended with TPU, and small servos turn out to be strong enough to grip.',
     thumb: m('bionic-hand/prototype.jpg'),
     links: [{ label: 'DOI', href: 'https://doi.org/10.4028/p-Oz1Ok0' }],
   },
@@ -78,7 +88,7 @@ export const papers: Paper[] = [
     venue: 'arXiv (cs.RO) · 2026',
     title: 'Development of a Voice-Controlled Tendon-Driven Bionic Hand',
     authors: ['Urja Kohli', 'Shagata Chanda', 'Kritika Gandhi', 'Charu Nigam', 'Aditi Surya Kamal', 'Pooja Bhati'],
-    note: 'Design, firmware and voice pipeline of our hand. Presented at ACME-2026 and ICAMDM-2025.',
+    note: 'How we built the hand: the mechanism, the firmware and the voice pipeline. Presented at ACME-2026 and ICAMDM-2025.',
     thumb: m('bionic-hand/flexion-sequence.jpg'),
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2608.25222' },
@@ -89,7 +99,7 @@ export const papers: Paper[] = [
     venue: 'arXiv · 2025',
     title: 'Critical Insights into Leading Conversational AI Models',
     authors: ['Urja Kohli', 'Aditi Singh', 'Arun Sharma'],
-    note: 'Compares Gemini, DeepSeek, Claude, GPT and LLaMA on accuracy, reasoning, bias mitigation and deployment.',
+    note: 'Gemini, DeepSeek, Claude, GPT and LLaMA side by side: how well they reason, how they handle bias, and what it takes to deploy them.',
     thumb: m('conversational-ai/fig2-cognitive-capabilities.png'),
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2510.22729' },
@@ -104,27 +114,27 @@ export const featuredProjects = ['zipper-robot', 'pawnzi-scheme', 'bionic-hand',
 export const experience: Entry[] = [
   {
     when: '2026',
-    title: 'Stanford Department of Electrical Engineering',
+    title: 'Stanford Electrical Engineering',
     sub: 'Course Assistant, EE 186 / CS 140M: Introduction to Embedded Systems',
-    text: 'Graded STM32 (ARM Cortex-M) labs on GPIO, interrupts, timers, PWM, UART, SPI and I2C in C and assembly, and debugged students’ embedded C with oscilloscopes and logic analyzers.',
+    text: 'Helped students bring up STM32 boards in C and assembly, from their first GPIO pin to talking to sensors over I2C, usually with an oscilloscope or logic analyzer close at hand.',
   },
   {
     when: '2024–26',
-    title: 'Sonetz Inc.',
-    sub: 'Co-founder & Product Lead · Delaware, USA',
-    text: 'Co-founded a B2B LLM platform that shipped four agentic products (CRM, support, marketing, legal) to 15 enterprise clients, backed by $600K+ in compute from NVIDIA Inception, Intel Liftoff, AWS Activate, Microsoft and Google Cloud. Ran 300+ discovery interviews, shipped services with Docker and CI/CD, and cut onboarding from 7 steps to 3.',
+    title: 'Sonetz',
+    sub: 'Co-founder',
+    text: 'We built AI agents for businesses: CRM, customer support, marketing and legal. Four of them shipped to enterprise clients, and most of what I learned came from hundreds of customer conversations about what was actually worth building.',
   },
   {
     when: '2025–26',
     title: 'Tmaker',
-    sub: 'Product & Growth Associate · Paris, France',
-    text: 'GTM and business operations across a 4-product B2B SaaS portfolio with $1M+ ARR and 20K+ users. Led a churn teardown with five prioritized recommendations, and built RedditReady, a RAG tool, in 24 hours.',
+    sub: 'Product & Growth Associate · Paris',
+    text: 'Growth and operations for a small family of B2B SaaS products. I dug into why users were leaving one of them, and built RedditReady, a small RAG tool, in a day.',
   },
   {
     when: '2025–26',
     title: 'Deccan AI',
-    sub: 'Applied AI Analyst · Remote',
-    text: 'Assessed 800+ LLM outputs for reasoning, instruction adherence and safety, and red-teamed models with adversarial prompts, documenting failure modes for RLHF post-training.',
+    sub: 'Applied AI Analyst',
+    text: 'Read hundreds of language-model answers closely, looking for where the reasoning fell apart or the safety guardrails slipped, and tried to break models on purpose so those failures could feed back into training.',
   },
 ]
 
@@ -152,7 +162,7 @@ export const awards: Entry[] = [
 ]
 
 export const leadership: Entry[] = [
-  { when: '2026–', title: 'Stanford Founders', sub: 'Vice President', text: 'Graduate founder community of 1,200+ students across Stanford’s seven schools.' },
-  { when: '2025–26', title: '180 Degrees Consulting', sub: 'Client Relations Director', text: 'Led client acquisition for 45 consultants; portfolio grew 30%.' },
-  { when: '2022–25', title: 'Enactus', sub: 'President', text: 'Led a 60-member chapter across two social ventures generating $30,000+ annually.' },
+  { when: '2026–', title: 'Stanford Founders', sub: 'Vice President', text: 'Helping run a community of graduate student founders from across Stanford.' },
+  { when: '2025–26', title: '180 Degrees Consulting', sub: 'Client Relations Director', text: 'Brought in the organizations our student consultants worked with.' },
+  { when: '2022–25', title: 'Enactus', sub: 'President', text: 'Ran a student chapter building two social ventures that paid their own way.' },
 ]

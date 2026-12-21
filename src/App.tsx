@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import ProjectPage from './pages/ProjectPage'
 import NotFound from './pages/NotFound'
 import { profile } from './data/profile'
+import ThemeToggle from './components/ThemeToggle'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -25,11 +26,14 @@ function SiteNav() {
     <header className="site-nav">
       <nav className="wrap nav-inner" aria-label="Main">
         <Link to="/" className="nav-name">{profile.name}</Link>
-        <ul>
-          {NAV.map(([label, id]) => (
-            <li key={id}><Link to={`/#${id}`}>{label}</Link></li>
-          ))}
-        </ul>
+        <div className="nav-right">
+          <ul>
+            {NAV.map(([label, id]) => (
+              <li key={id}><Link to={`/#${id}`}>{label}</Link></li>
+            ))}
+          </ul>
+          <ThemeToggle />
+        </div>
       </nav>
     </header>
   )

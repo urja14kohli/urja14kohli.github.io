@@ -4,7 +4,7 @@ import ProjectCard from '../components/ProjectCard'
 import Icon from '../components/Icon'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
-import { about, awards, education, experience, featuredProjects, leadership, news, papers, research, type Entry } from '../data/cv'
+import { about, now, awards, education, experience, featuredProjects, leadership, news, papers, research, type Entry } from '../data/cv'
 
 function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
@@ -52,7 +52,7 @@ export default function Home() {
     <div className="wrap home">
       <section id="about" className="hero-cv">
         <div className="hero-text">
-          <p className="name-tag">{profile.name}</p>
+          <h1 className="hero-name">{profile.name}<span className="dot">.</span></h1>
           <p className="affil">{profile.affiliation}</p>
           <p className="affil muted">{profile.role}</p>
           <div className="about">
@@ -60,16 +60,23 @@ export default function Home() {
           </div>
           <div className="contact-row">
             {profile.links.map((l) => (
-              <a key={l.href} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" aria-label={l.label}>
+              <a key={l.href} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
                 <Icon name={l.icon} />
                 <span>{l.label}</span>
               </a>
             ))}
           </div>
         </div>
-        {profile.photo && (
-          <img className="headshot" src={`${import.meta.env.BASE_URL}${profile.photo}`} alt={profile.name} />
-        )}
+        <aside className="now-card" aria-label="Now">
+          {profile.photo && <img className="photo" src={`${import.meta.env.BASE_URL}${profile.photo}`} alt={profile.name} />}
+          <div className="now-head"><span className="pulse" aria-hidden="true" />Now</div>
+          <ul className="now-list">
+            {now.map((n) => (
+              <li key={n.k}><span className="now-k">{n.k}</span><span className="now-v">{n.v}</span></li>
+            ))}
+          </ul>
+          <div className="now-foot">Stanford, CA · {profile.email}</div>
+        </aside>
       </section>
 
       <Section id="news" label="News">
