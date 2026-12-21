@@ -52,7 +52,7 @@ export default function Home() {
     <div className="wrap home">
       <section id="about" className="hero-cv">
         <div className="hero-text">
-          <h1 className="hero-name">{profile.name}<span className="dot">.</span></h1>
+          <h1 className="hero-name">{profile.name}</h1>
           <p className="affil">{profile.affiliation}</p>
           <p className="affil muted">{profile.role}</p>
           <div className="about">
