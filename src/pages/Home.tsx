@@ -54,7 +54,6 @@ export default function Home() {
         <div className="hero-text">
           <h1 className="hero-name">{profile.name}</h1>
           <p className="affil">{profile.affiliation}</p>
-          <p className="affil muted">{profile.role}</p>
           <div className="about">
             {about.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
           </div>
