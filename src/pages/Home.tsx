@@ -68,7 +68,7 @@ export default function Home() {
         </div>
         <aside className="now-card" aria-label="Now">
           {profile.photo && <img className="photo" src={`${import.meta.env.BASE_URL}${profile.photo}`} alt={profile.name} />}
-          <div className="now-head"><span className="pulse" aria-hidden="true" />Now</div>
+          <div className="now-head">Now</div>
           <ul className="now-list">
             {now.map((n) => (
               <li key={n.k}><span className="now-k">{n.k}</span><span className="now-v">{n.v}</span></li>

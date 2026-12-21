@@ -33,13 +33,13 @@ export const about = [
 
 /** The "Now" panel beside the intro. */
 export const now: { k: string; v: string }[] = [
-  { k: 'Research', v: 'Clinical motion capture with Stanford Neurosurgery × CHARM Lab, from Jan 2027' },
+  { k: 'Research', v: 'Clinical motion capture with Stanford Neurosurgery and the CHARM Lab, from January 2027' },
   { k: 'Writing', v: 'IROS 2027 submission on tracking human motion under clothing' },
   { k: 'Interests', v: 'Robot manipulation, wearable sensing, human motion, embodied AI' },
 ]
 
 export const news: { when: string; text: string }[] = [
-  { when: 'Jan 2027', text: 'Starting as a Research Assistant on a Stanford Neurosurgery × CHARM Lab project on clinical motion capture.' },
+  { when: 'Jan 2027', text: 'Starting as a Research Assistant on a clinical motion capture project with Stanford Neurosurgery and the CHARM Lab.' },
   { when: 'Dec 2026', text: 'Doppelgänger (CS 329M): our agent fixed 12 of 12 planted bugs in a 10,000-line app, vs 7 for Claude Code alone.' },
   { when: 'Oct 2026', text: 'Built Pawnzi Scheme, a two-arm chess-playing robot with a voice mode, at Cal Hacks 13.0.' },
   { when: 'Aug 2026', text: 'Bionic hand preprint posted on arXiv (cs.RO).' },
@@ -49,7 +49,7 @@ export const research: Entry[] = [
   {
     when: '2027–',
     title: 'Clinical motion capture',
-    sub: 'Research Assistant · Stanford Neurosurgery × CHARM Lab',
+    sub: 'Research Assistant · Stanford Neurosurgery and CHARM Lab',
     text: 'Building full-stack motion capture and data pipelines that assess neurological state from patient kinematics and video, covering both ambient movement and evoked motor responses. Improving BLE interfaces and multi-sensor synchronization so capture keeps up with throughput in active clinical settings.',
   },
   {
@@ -70,7 +70,7 @@ export const research: Entry[] = [
     when: '2022–24',
     title: 'Field sensing for hybrid paddy and fish farming',
     sub: 'Research Lead · Council of Scientific and Industrial Research (CSIR), New Delhi',
-    text: 'Built a field sensing and control system with continuous soil pH, moisture, temperature and dissolved-oxygen monitoring plus automated valve control, to evaluate a paddy and fish hybrid farming model across the Yamuna plains. In trench-based trials against mono-crop baselines over consecutive growing cycles, the hybrid model delivered 4× higher fish yield.',
+    text: 'Built a field sensing and control system with continuous soil pH, moisture, temperature and dissolved-oxygen monitoring plus automated valve control, to evaluate a paddy and fish hybrid farming model across the Yamuna plains. In trench-based trials against mono-crop baselines over consecutive growing cycles, the hybrid model delivered four times the fish yield.',
   },
 ]
 
