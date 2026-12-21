@@ -27,7 +27,7 @@ const m = (path: string) => `${import.meta.env.BASE_URL}media/${path}`
 export const about = [
   'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab at the Stanford Robotics Center on human motion capture, measuring how people move when clothing hides the joints we want to track. Starting January 2027, I’m also working with Stanford Neurosurgery on motion capture pipelines that assess neurological state from patient kinematics and video.',
   'My research interests are in wearable sensing, human motion and robot manipulation, and more broadly in systems where sensors, mechanisms and learned models work together with people.',
-  'Before Stanford, I studied Mechatronics Engineering at Indira Gandhi Delhi Technical University, where I led the development of a voice-controlled, tendon-driven bionic hand, and worked as a Research Lead at CSIR on field sensing systems for hybrid farming. I also co-founded Sonetz, a B2B platform for agentic AI products.',
+  'Before Stanford, I studied Mechatronics Engineering in Delhi, where I led the development of a voice-controlled, tendon-driven bionic hand, and worked as a Research Lead at CSIR on field sensing systems for hybrid farming. I also co-founded Sonetz, a B2B platform for agentic AI products.',
   'Always happy to talk about robots, sensing, or anything on this page.',
 ]
 
