@@ -25,10 +25,10 @@ export type Paper = {
 const m = (path: string) => `${import.meta.env.BASE_URL}media/${path}`
 
 export const about = [
-  'I’m interested in how people move, and in building machines that can keep up with them. At Stanford I study Management Science and Engineering and spend most of my time in Allison Okamura’s CHARM Lab, where I’ve been working out how to track someone’s arms while they pull on a shirt. It sounds simple until the fabric swallows every marker you put on them.',
-  'In January I start on a project with Stanford Neurosurgery that takes the same toolkit into the clinic: reading how patients move, through video and wearable sensors, for clues about their neurological state.',
-  'I got into all this through a bionic hand. As an undergrad in Delhi, a small team of us built a 3D-printed hand you control by talking to it, and I’ve been hooked ever since on the gap between a robot that works on the bench and one that’s actually useful to a person. Along the way I co-founded a company building AI agents for businesses, which taught me as much about shipping things as any lab has.',
-  'Lately I’ve been playing with robot arms (one of them plays chess) and coding agents. If any of this overlaps with what you’re working on, I’d love to hear from you.',
+  'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab at the Stanford Robotics Center on human motion capture, measuring how people move when clothing hides the joints we want to track. Starting January 2027, I’m also working with Stanford Neurosurgery on motion capture pipelines that assess neurological state from patient kinematics and video.',
+  'My research interests are in wearable sensing, human motion and robot manipulation, and more broadly in systems where sensors, mechanisms and learned models work together with people.',
+  'Before Stanford, I studied Mechatronics Engineering at Indira Gandhi Delhi Technical University, where I led the development of a voice-controlled, tendon-driven bionic hand, and worked as a Research Lead at CSIR on field sensing systems for hybrid farming. I also co-founded Sonetz, a B2B platform for agentic AI products.',
+  'Always happy to talk about robots, sensing, or anything on this page.',
 ]
 
 /** The "Now" panel beside the intro. */
