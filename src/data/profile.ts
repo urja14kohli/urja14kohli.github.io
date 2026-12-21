@@ -1,10 +1,15 @@
-// Home page intro and contact links.
+// Identity and contact links, used by the nav, hero and footer.
 export const profile = {
   name: 'Urja Kohli',
-  intro: 'MS&E @ Stanford · Robotics & CS @ IITM & IGDTU',
+  /** Shown under the name. */
+  affiliation: 'MS&E @ Stanford · CS @ IITM · Robotics @ IGDTU',
+  role: 'Graduate Researcher, CHARM Lab · Stanford Robotics Center',
+  /** Optional headshot in public/media/, e.g. 'media/urja.jpg'. Leave empty to hide. */
+  photo: '',
   links: [
+    { label: 'Email', icon: 'email', href: 'mailto:urja@stanford.edu' },
     { label: 'GitHub', icon: 'github', href: 'https://github.com/urja14kohli' },
     { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/urja-kohli04/' },
-    { label: 'urja@stanford.edu', icon: 'email', href: 'mailto:urja@stanford.edu' },
   ] as const,
+  email: 'urja@stanford.edu',
 }
