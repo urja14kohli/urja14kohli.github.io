@@ -50,7 +50,7 @@ h3 { font-size: 17px; }
 ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 48px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 64px; }
 @media (max-width: 900px) { .wrap { padding: 0 28px; } }
 @media (max-width: 560px) { .wrap { padding: 0 18px; } }
 
