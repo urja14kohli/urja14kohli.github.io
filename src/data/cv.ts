@@ -67,8 +67,8 @@ export const research: Entry[] = [
 
 export const papers: Paper[] = [
   {
-    short: 'KEM 2026',
-    venue: 'Key Engineering Materials, Vol. 1058 · 2026',
+    short: 'ICAMDM 2025',
+    venue: 'ICAMDM 2025 · International Conference on Advances in Materials, Design and Manufacturing · published in Key Engineering Materials, Vol. 1058 (2026)',
     title: 'Systematic Review of Anthropomorphic 3D Printed Bionic Hands',
     authors: ['Urja Kohli', 'Shagata Chanda', 'Kritika Gandhi', 'Charu Nigam', 'Aditi Surya Kamal', 'Pooja Bhati'],
     note: 'Reviews 3D-printed anthropomorphic hands: PLA–TPU blends are the most common material, and small servos deliver enough output to grip without overheating or excess power draw.',
@@ -76,11 +76,11 @@ export const papers: Paper[] = [
     links: [{ label: 'DOI', href: 'https://doi.org/10.4028/p-Oz1Ok0' }],
   },
   {
-    short: 'arXiv 2026',
-    venue: 'arXiv (cs.RO) · 2026',
+    short: 'ACME 2026',
+    venue: 'ACME-2026 · Advances in Civil and Mechanical Engineering for the 22nd Century',
     title: 'Development of a Voice-Controlled Tendon-Driven Bionic Hand',
     authors: ['Urja Kohli', 'Shagata Chanda', 'Kritika Gandhi', 'Charu Nigam', 'Aditi Surya Kamal', 'Pooja Bhati'],
-    note: 'Tendon-driven mechanism, servo control on an Arduino, and a TF-IDF + linear SVM voice-command classifier at 94% accuracy. Presented at ACME-2026 and ICAMDM-2025.',
+    note: 'Tendon-driven mechanism, servo control on an Arduino, and a TF-IDF + linear SVM voice-command classifier at 94% accuracy. Accepted for publication in a Scopus-indexed journal.',
     thumb: m('bionic-hand/flexion-sequence.jpg'),
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2608.25222' },
@@ -89,7 +89,7 @@ export const papers: Paper[] = [
   },
   {
     short: 'arXiv 2025',
-    venue: 'arXiv · 2025',
+    venue: 'Under review, International Journal of Integrated Education, Engineering and Business · 2025',
     title: 'Critical Insights into Leading Conversational AI Models',
     authors: ['Urja Kohli', 'Aditi Singh', 'Arun Sharma'],
     note: 'Compares Gemini, DeepSeek, Claude, GPT and LLaMA on performance and accuracy, ethics and bias mitigation, and usability and integration.',
