@@ -10,7 +10,7 @@ export default function Research() {
       <header className="page-head">
         <h1>Research</h1>
       </header>
-      <Section id="projects" label="Projects">
+      <Section id="projects" label="Selected work">
         <Rows items={research} />
       </Section>
       <Section id="papers" label="Papers">
