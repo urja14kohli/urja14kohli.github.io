@@ -170,8 +170,8 @@ export const awards: Entry[] = [
   { when: '2023', title: 'Prime Minister of India CSIR Invention Title Awardee', text: 'All India Rank 3 of 200K+ proposals.' },
   { when: '2024, 25', title: 'Nutanix Spark Scholar', text: 'Only two-time recipient worldwide; 0.55% acceptance rate.' },
   { when: '2026', title: 'Zafin Aspire & Achieve Global Merit Scholar', text: '1 of 8 globally, for excellence in computer science.' },
-  { when: '2026', title: 'J. N. Tata Scholar', text: 'J. N. Tata Endowment for the Higher Education of Indians.' },
-  { when: '2026', title: 'K. C. Mahindra Scholar', text: 'K. C. Mahindra Educational Trust.' },
+  { when: '2026', title: 'J. N. Tata Scholar', text: 'National scholarship for graduate study abroad, awarded since 1892 to about 100 scholars a year.' },
+  { when: '2026', title: 'K. C. Mahindra Scholar', text: 'National scholarship for graduate study abroad; about 90 scholars chosen from 2,000+ applicants.' },
   { when: '2026', title: 'Global Finalist, HSBC India Business Case Programme', text: 'University of Hong Kong. Top 24 of 8,000+ teams.' },
 ]
 
