@@ -11,6 +11,7 @@ export const profile = {
     { label: 'Google Scholar', icon: 'scholar', href: 'https://scholar.google.com/citations?user=eRdDKfAAAAAJ&hl=en' },
     { label: 'GitHub', icon: 'github', href: 'https://github.com/urja14kohli' },
     { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/urja-kohli04/' },
+    { label: 'X', icon: 'x', href: 'https://x.com/urja_kohli' },
   ] as const,
   email: 'urja@stanford.edu',
 }
