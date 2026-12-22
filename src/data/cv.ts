@@ -33,7 +33,7 @@ const m = (path: string) => `${import.meta.env.BASE_URL}media/${path}`
 export const about = [
   'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab on human motion characterization, and from January 2027 with Stanford Neurosurgery on reading neurological state from how patients move.',
   'I also co-founded Sonetz, a B2B AI company where we shipped four agentic products to 15 enterprise clients, backed by $600K+ in compute from NVIDIA, Intel, AWS, Microsoft and Google.',
-  'Before Stanford, I studied Mechatronics Engineering in Delhi, where I led a team that built a [voice-controlled bionic hand](/projects/bionic-hand) and worked as a Research Lead at CSIR on field sensing for hybrid farming. I received the CSIR Invention Title from the Prime Minister of India. More on my [research](/research) and [projects](/projects).',
+  'Before Stanford, I studied Mechatronics Engineering in Delhi, where I led a team that built a voice-controlled bionic hand and worked as a Research Lead at CSIR on field sensing for hybrid farming. I received the CSIR Invention Title from the Prime Minister of India. More on my [research](/research) and [projects](/projects).',
 ]
 
 export const research: Entry[] = [
