@@ -31,7 +31,7 @@ export type Paper = {
 const m = (path: string) => `${import.meta.env.BASE_URL}media/${path}`
 
 export const about = [
-  'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab on human motion characterization, using motion capture and wearable IMUs to track how people move while dressing. From January 2027, I’m also working with Stanford Neurosurgery on motion capture for neurological assessment.',
+  'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab on human motion characterization, using motion capture and wearable IMUs to track how people move while dressing. I’ve also recently started working with Stanford Neurosurgery on motion capture for neurological assessment.',
   'Before Stanford I co-founded Sonetz, a B2B platform for agentic AI products. During my undergrad in Mechatronics Engineering, I built a voice-actuated bionic hand, led field sensing research at CSIR and received the CSIR Invention Title from the Prime Minister of India.',
   'I’m broadly interested in neurotechnology and wearables for medicine. More on my [research](/research) and [projects](/projects).',
 ]
@@ -113,7 +113,7 @@ export const experience: Entry[] = [
     title: 'CHARM Lab, Stanford Robotics Center',
     href: 'https://charm.stanford.edu/',
     sub: 'Graduate Researcher · Prof. Allison M. Okamura',
-    text: 'Human motion characterization for the Zipper Robot, with OptiTrack, IMUs and OpenCap. From January 2027, Research Assistant on a clinical motion capture project with Stanford Neurosurgery.',
+    text: 'Human motion characterization for the Zipper Robot, with OptiTrack, IMUs and OpenCap. Also a Research Assistant on a clinical motion capture project with Stanford Neurosurgery.',
   },
   {
     when: '2026',
