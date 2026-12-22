@@ -31,13 +31,6 @@ export const about = [
   'Always happy to talk about robots, sensing, or anything on this page.',
 ]
 
-export const news: { when: string; text: string }[] = [
-  { when: 'Jan 2027', text: 'Starting as a Research Assistant on a clinical motion capture project with Stanford Neurosurgery and the CHARM Lab.' },
-  { when: 'Dec 2026', text: 'Doppelgänger (CS 329M): our agent fixed 12 of 12 planted bugs in a 10,000-line app, vs 7 for Claude Code alone.' },
-  { when: 'Oct 2026', text: 'Built Pawnzi Scheme, a two-arm chess-playing robot with a voice mode, at Cal Hacks 13.0.' },
-  { when: 'Aug 2026', text: 'Bionic hand preprint posted on arXiv (cs.RO).' },
-]
-
 export const research: Entry[] = [
   {
     when: '2027–',

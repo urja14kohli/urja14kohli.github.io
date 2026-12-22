@@ -4,7 +4,7 @@ import ProjectCard from '../components/ProjectCard'
 import Icon from '../components/Icon'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
-import { about, awards, education, experience, featuredProjects, leadership, news, papers, research, type Entry } from '../data/cv'
+import { about, awards, education, experience, featuredProjects, leadership, papers, research, type Entry } from '../data/cv'
 
 function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
@@ -71,13 +71,6 @@ export default function Home() {
         </aside>
       </section>
 
-      <Section id="news" label="News">
-        <ul className="news">
-          {news.map((n) => (
-            <li key={n.text}><span className="row-when">{n.when}</span><span>{n.text}</span></li>
-          ))}
-        </ul>
-      </Section>
 
       <Section id="research" label="Research">
         <Rows items={research} />
