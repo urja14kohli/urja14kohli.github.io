@@ -53,7 +53,7 @@ export const research: Entry[] = [
   {
     when: '2025–26',
     title: 'Voice-actuated bionic hand',
-    sub: 'Pooja Bhati · Undergraduate thesis project',
+    sub: 'Dr. Pooja Bhati · Undergraduate thesis project',
     text: 'A 3D-printed, tendon-driven prosthetic hand designed in SolidWorks from anthropometric data, with servo actuation and calibrated angular control on an Arduino executing open, fist, pinch and half-flexion grasps. Commands travel over a Bluetooth sender-receiver link to a text classifier (TF-IDF + linear SVM) that maps loosely phrased speech to a grasp, reaching 94% accuracy on 1,000+ commands. Validated repeatable actuation without loss of tendon tension and stable grasps across object shapes.',
     project: 'bionic-hand',
   },
