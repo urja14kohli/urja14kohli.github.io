@@ -37,6 +37,7 @@ export function Rows({ items }: { items: Entry[] }) {
 }
 
 function PaperLinks({ p }: { p: Paper }) {
+  if (!p.links.length) return null
   return (
     <p className="paper-links">
       {p.links.map((l) =>

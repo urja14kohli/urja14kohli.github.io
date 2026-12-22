@@ -31,9 +31,9 @@ export type Paper = {
 const m = (path: string) => `${import.meta.env.BASE_URL}media/${path}`
 
 export const about = [
-  'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab on human motion characterization, and from January 2027 with Stanford Neurosurgery on reading neurological state from how patients move.',
-  'I also co-founded Sonetz, a B2B AI company where we shipped four agentic products to 15 enterprise clients, backed by $600K+ in compute from NVIDIA, Intel, AWS, Microsoft and Google.',
-  'Before Stanford, I studied Mechatronics Engineering in Delhi, where I led a team that built a voice-controlled bionic hand and worked as a Research Lead at CSIR on field sensing for hybrid farming. I received the CSIR Invention Title from the Prime Minister of India. More on my [research](/research) and [projects](/projects).',
+  'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab on human motion characterization: tracking upper-body kinematics while a person dresses, when the garment hides the very joints we want to measure, by fusing optical motion capture, wearable IMUs and markerless video. From January 2027, I’m also building motion capture pipelines with Stanford Neurosurgery that estimate neurological state from patient kinematics.',
+  'I also co-founded Sonetz, where we built agentic LLM products for enterprise workflows and took them from customer discovery to containerized deployment with automated regression testing.',
+  'Before Stanford, I studied Mechatronics Engineering in Delhi. I led the design of a tendon-driven bionic hand that maps free-form voice commands to grasps with a TF-IDF and linear SVM classifier, and at CSIR I built field sensing and automated valve control for hybrid paddy and fish farming. I also received the CSIR Invention Title, conferred by the Prime Minister of India. More on my [research](/research) and [projects](/projects).',
 ]
 
 export const research: Entry[] = [
@@ -88,8 +88,8 @@ export const papers: Paper[] = [
     ],
   },
   {
-    short: 'arXiv 2025',
-    venue: 'Under review, International Journal of Integrated Education, Engineering and Business · 2025',
+    short: 'AIST 2025',
+    venue: 'AIST 2025',
     title: 'Critical Insights into Leading Conversational AI Models',
     authors: ['Urja Kohli', 'Aditi Singh', 'Arun Sharma'],
     note: 'Compares Gemini, DeepSeek, Claude, GPT and LLaMA on performance and accuracy, ethics and bias mitigation, and usability and integration.',
@@ -98,6 +98,13 @@ export const papers: Paper[] = [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2510.22729' },
       { label: 'project', href: '/projects/conversational-ai' },
     ],
+  },
+  {
+    short: 'Conf. 2024',
+    venue: 'International Conference on Advancing Software and Computing Technologies · 2024 (accepted)',
+    title: 'Pattern Recognition: An Overview to Text, Image and Sound Processing',
+    authors: ['Urja Kohli', 'Arun Sharma'],
+    links: [],
   },
 ]
 
