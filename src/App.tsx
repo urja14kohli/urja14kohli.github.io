@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import ProjectPage from './pages/ProjectPage'
+import Research from './pages/Research'
+import Projects from './pages/Projects'
 import NotFound from './pages/NotFound'
 import { profile } from './data/profile'
 import ThemeToggle from './components/ThemeToggle'
@@ -15,10 +17,9 @@ function ScrollToTop() {
 }
 
 const NAV = [
-  ['Research', 'research'],
-  ['Publications', 'publications'],
-  ['Projects', 'projects'],
-  ['Experience', 'experience'],
+  ['About', '/'],
+  ['Research', '/research'],
+  ['Projects', '/projects'],
 ] as const
 
 function SiteNav() {
@@ -28,8 +29,8 @@ function SiteNav() {
         <Link to="/" className="nav-name">{profile.name}</Link>
         <div className="nav-right">
           <ul>
-            {NAV.map(([label, id]) => (
-              <li key={id}><Link to={`/#${id}`}>{label}</Link></li>
+            {NAV.map(([label, to]) => (
+              <li key={to}><NavLink to={to} end={to === '/'}>{label}</NavLink></li>
             ))}
           </ul>
           <ThemeToggle />
@@ -48,6 +49,8 @@ export default function App() {
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/research" element={<Research />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<ProjectPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

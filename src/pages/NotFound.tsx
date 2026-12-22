@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="eyebrow">404</p>
       <h1>Page not found</h1>
       <p className="lead">That page doesn’t exist, or the project has moved.</p>
-      <Link className="btn solid" to="/">See all projects</Link>
+      <Link className="btn solid" to="/">Back to home</Link>
     </div>
   )
 }

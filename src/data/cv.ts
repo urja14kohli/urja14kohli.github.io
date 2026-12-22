@@ -16,6 +16,8 @@ export type Entry = {
 }
 
 export type Paper = {
+  /** Short venue for the left column, e.g. "arXiv 2026". */
+  short: string
   venue: string
   title: string
   authors: string[]
@@ -27,10 +29,8 @@ export type Paper = {
 const m = (path: string) => `${import.meta.env.BASE_URL}media/${path}`
 
 export const about = [
-  'I’m a first-year master’s student in [Management Science and Engineering](https://msande.stanford.edu/) at Stanford. I work with [Prof. Allison Okamura](https://profiles.stanford.edu/allison-okamura) in the [CHARM Lab](https://charm.stanford.edu/) at the [Stanford Robotics Center](https://src.stanford.edu/) on human motion capture, measuring how people move when clothing hides the joints we want to track. Starting January 2027, I’m also working with [Stanford Neurosurgery](https://med.stanford.edu/neurosurgery.html) on motion capture pipelines that assess neurological state from patient kinematics and video.',
-  'My research interests are in wearable sensing, human motion and robot manipulation, and more broadly in systems where sensors, mechanisms and learned models work together with people.',
-  'Before Stanford, I studied Mechatronics Engineering in Delhi, where I led the development of a [voice-controlled, tendon-driven bionic hand](/projects/bionic-hand), and worked as a Research Lead at [CSIR](https://www.csir.res.in/) on field sensing systems for hybrid farming. I also co-founded Sonetz, a B2B platform for agentic AI products.',
-  'Always happy to talk about robots, sensing, or anything on this page.',
+  'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab on human motion capture, and from January 2027 with Stanford Neurosurgery on reading neurological state from how patients move.',
+  'Before Stanford, I studied Mechatronics Engineering in Delhi, where I led a team that built a voice-controlled bionic hand and worked as a Research Lead at CSIR on field sensing for hybrid farming. I also co-founded Sonetz, a B2B platform for agentic AI products. More on my [research](/research) and [projects](/projects).',
 ]
 
 export const research: Entry[] = [
@@ -64,6 +64,7 @@ export const research: Entry[] = [
 
 export const papers: Paper[] = [
   {
+    short: 'KEM 2026',
     venue: 'Key Engineering Materials, Vol. 1058 · 2026',
     title: 'Systematic Review of Anthropomorphic 3D Printed Bionic Hands',
     authors: ['Urja Kohli', 'Shagata Chanda', 'Kritika Gandhi', 'Charu Nigam', 'Aditi Surya Kamal', 'Pooja Bhati'],
@@ -72,6 +73,7 @@ export const papers: Paper[] = [
     links: [{ label: 'DOI', href: 'https://doi.org/10.4028/p-Oz1Ok0' }],
   },
   {
+    short: 'arXiv 2026',
     venue: 'arXiv (cs.RO) · 2026',
     title: 'Development of a Voice-Controlled Tendon-Driven Bionic Hand',
     authors: ['Urja Kohli', 'Shagata Chanda', 'Kritika Gandhi', 'Charu Nigam', 'Aditi Surya Kamal', 'Pooja Bhati'],
@@ -83,6 +85,7 @@ export const papers: Paper[] = [
     ],
   },
   {
+    short: 'arXiv 2025',
     venue: 'arXiv · 2025',
     title: 'Critical Insights into Leading Conversational AI Models',
     authors: ['Urja Kohli', 'Aditi Singh', 'Arun Sharma'],
@@ -98,33 +101,50 @@ export const papers: Paper[] = [
 /** Projects shown as cards, in this order. Papers above already cover conversational-ai. */
 export const featuredProjects = ['zipper-robot', 'pawnzi-scheme', 'bionic-hand', 'doppelganger', 'postweekly', 'olivy']
 
+/** The three cards shown on the home page. */
+export const homeProjects = ['zipper-robot', 'pawnzi-scheme', 'bionic-hand']
+
 export const experience: Entry[] = [
+  {
+    when: '2026–',
+    title: 'CHARM Lab, Stanford Robotics Center',
+    href: 'https://charm.stanford.edu/',
+    sub: 'Graduate Researcher · Prof. Allison M. Okamura',
+    text: 'Upper-body motion capture under clothing with OptiTrack, IMUs and OpenCap. From January 2027, Research Assistant on a clinical motion capture project with Stanford Neurosurgery.',
+  },
   {
     when: '2026',
     title: 'Stanford Department of Electrical Engineering',
     href: 'https://ee.stanford.edu/',
-    sub: 'Course Assistant, EE 186 / CS 140M: Introduction to Embedded Systems',
-    text: 'Graded STM32 (ARM Cortex-M) labs and homework on GPIO, interrupts, timers, PWM, UART, SPI and I2C, in C and assembly. Ran lab run-throughs and debugged students’ embedded C with oscilloscopes and logic analyzers, from GPIO bring-up to I2C sensor interfacing.',
+    sub: 'Course Assistant · EE 186 / CS 140M, Introduction to Embedded Systems',
+    text: 'Supported embedded systems labs on STM32 (ARM Cortex-M) microcontrollers in C and assembly.',
   },
   {
     when: '2024–26',
-    title: 'Sonetz Inc.',
-    sub: 'Co-founder & Product Lead · Delaware, USA',
-    text: 'Co-founded a B2B LLM platform that shipped four agentic products (CRM, support, marketing, legal) to 15 enterprise clients, backed by $600K+ in compute from NVIDIA Inception, Intel Liftoff, AWS Activate, Microsoft and Google Cloud. Ran 300+ discovery interviews, shipped services with Docker and CI/CD with automated regression tests, tracked latency and error metrics, and cut onboarding from 7 steps to 3.',
+    title: 'Sonetz',
+    sub: 'Co-founder & Product Lead',
+    text: 'B2B LLM platform that shipped four agentic products to 15 enterprise clients, backed by $600K+ in compute from NVIDIA, Intel, AWS, Microsoft and Google.',
   },
   {
     when: '2025–26',
     title: 'Tmaker',
     href: 'https://www.tmaker.io/',
-    sub: 'Product & Growth Associate · Paris, France',
-    text: 'GTM and business operations across a 4-product B2B SaaS portfolio with $1M+ ARR and 20K+ users. Led a churn teardown on SuperX with five prioritized product recommendations, and built RedditReady, a RAG tool, in 24 hours.',
+    sub: 'Product & Growth Associate · Paris',
+    text: 'Growth and operations across a four-product B2B SaaS portfolio with $1M+ ARR.',
   },
   {
     when: '2025–26',
     title: 'Deccan AI',
     href: 'https://www.deccan.ai/',
-    sub: 'Applied AI Analyst · Remote',
-    text: 'Assessed 800+ LLM outputs for reasoning, instruction adherence and safety compliance, and red-teamed models with adversarial prompts, documenting failure modes for RLHF post-training.',
+    sub: 'Applied AI Analyst',
+    text: 'Evaluated and red-teamed LLM outputs for reasoning and safety, feeding RLHF post-training.',
+  },
+  {
+    when: '2022–24',
+    title: 'Council of Scientific and Industrial Research (CSIR)',
+    href: 'https://www.csir.res.in/',
+    sub: 'Research Lead · New Delhi',
+    text: 'Field sensing and automated valve control to evaluate hybrid paddy and fish farming, which gave four times the fish yield of mono-crop baselines.',
   },
 ]
 
@@ -133,14 +153,14 @@ export const education: Entry[] = [
     when: '2026–28',
     title: 'Stanford University',
     href: 'https://www.stanford.edu/',
-    sub: 'MS, [Management Science and Engineering](https://msande.stanford.edu/)',
-    text: 'Coursework: Machine Programming (CS 329M), Decision Making under Uncertainty (CS 238), Investment Science (MS&E 245A). Expected June 2028.',
+    sub: 'MS in Management Science and Engineering',
+    text: 'Expected June 2028.',
   },
   {
     when: '2022–26',
     title: 'Indira Gandhi Delhi Technical University',
-    sub: 'B.Tech, Mechatronics Engineering · Delhi, India',
-    text: 'GPA 3.9/4.0, top 1% of cohort. Coursework in robotics, machine learning, programming in C, and product design.',
+    sub: 'B.Tech in Mechatronics Engineering',
+    text: 'GPA 3.9/4.0, top 1% of the cohort.',
   },
 ]
 
@@ -153,7 +173,7 @@ export const awards: Entry[] = [
 ]
 
 export const leadership: Entry[] = [
-  { when: '2026–', title: 'Stanford Founders', href: 'https://www.stanfordfounders.com/', sub: 'Vice President', text: 'Graduate founder community of 1,200+ students across Stanford’s seven schools.' },
-  { when: '2025–26', title: '180 Degrees Consulting', sub: 'Client Relations Director', text: 'Led client acquisition for 45 consultants; the portfolio grew 30%.' },
-  { when: '2022–25', title: 'Enactus', sub: 'President', text: 'Led a 60-member chapter across two social ventures generating $30,000+ annually.' },
+  { when: '2026–', title: 'Stanford Founders', href: 'https://www.stanfordfounders.com/', sub: 'Vice President' },
+  { when: '2025–26', title: '180 Degrees Consulting', sub: 'Client Relations Director' },
+  { when: '2022–25', title: 'Enactus', sub: 'President' },
 ]

@@ -1,53 +1,17 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import ProjectCard from '../components/ProjectCard'
 import Icon from '../components/Icon'
 import Rich from '../components/Rich'
-import { projects } from '../data/projects'
+import { Papers, ProjectGrid, Rows, Section } from '../components/Cv'
 import { profile } from '../data/profile'
-import { about, awards, education, experience, featuredProjects, leadership, papers, research, type Entry } from '../data/cv'
-
-function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
-  return (
-    <section id={id} className="cv-section">
-      <h2 className="cv-label"><span>{label}</span></h2>
-      {children}
-    </section>
-  )
-}
-
-function Rows({ items }: { items: Entry[] }) {
-  return (
-    <ol className="rows">
-      {items.map((e) => (
-        <li key={e.title + e.when} className="row">
-          <span className="row-when">{e.when}</span>
-          <div className="row-body">
-            <h3>{e.href ? <a className="title-link" href={e.href} target="_blank" rel="noreferrer">{e.title}</a> : e.title}</h3>
-            {e.sub && <p className="row-sub"><Rich text={e.sub} /></p>}
-            {e.text && <p className="row-text"><Rich text={e.text} /></p>}
-            {e.project && (
-              <Link className="row-link" to={`/projects/${e.project}`}>Project page →</Link>
-            )}
-          </div>
-        </li>
-      ))}
-    </ol>
-  )
-}
-
-const isInternal = (href: string) => href.startsWith('/')
+import { about, awards, education, experience, homeProjects, leadership, papers } from '../data/cv'
 
 export default function Home() {
   const { hash } = useLocation()
   useEffect(() => {
-    document.title = `${profile.name} · Robotics, sensing and AI`
+    document.title = profile.name
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
   }, [hash])
-
-  const cards = featuredProjects
-    .map((slug) => projects.find((p) => p.slug === slug))
-    .filter((p): p is (typeof projects)[number] => !!p)
 
   return (
     <div className="wrap home">
@@ -72,42 +36,12 @@ export default function Home() {
         </aside>
       </section>
 
-
-      <Section id="research" label="Research">
-        <Rows items={research} />
+      <Section id="publications" label="Publications" action={<Link className="see-all" to="/research">Research →</Link>}>
+        <Papers items={papers} />
       </Section>
 
-      <Section id="publications" label="Publications">
-        <ol className="papers">
-          {papers.map((p) => (
-            <li key={p.title} className="paper">
-              {p.thumb && <div className="paper-thumb"><img src={p.thumb} alt="" loading="lazy" /></div>}
-              <div className="paper-body">
-                <p className="paper-venue">{p.venue}</p>
-                <h3>{p.title}</h3>
-                <p className="paper-authors">
-                  {p.authors.map((a, i) => (
-                    <span key={a}>{a === profile.name ? <strong>{a}</strong> : a}{i < p.authors.length - 1 ? ', ' : ''}</span>
-                  ))}
-                </p>
-                {p.note && <p className="paper-note">{p.note}</p>}
-                <p className="paper-links">
-                  {p.links.map((l) =>
-                    isInternal(l.href)
-                      ? <Link key={l.label} to={l.href}>{l.label}</Link>
-                      : <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>,
-                  )}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section id="projects" label="Projects">
-        <div className="grid">
-          {cards.map((p) => <ProjectCard key={p.slug} project={p} />)}
-        </div>
+      <Section id="projects" label="Selected projects" action={<Link className="see-all" to="/projects">All projects →</Link>}>
+        <ProjectGrid slugs={homeProjects} />
       </Section>
 
       <Section id="experience" label="Experience">

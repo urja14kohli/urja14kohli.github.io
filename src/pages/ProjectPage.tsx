@@ -114,7 +114,7 @@ export default function ProjectPage() {
     <article className="wrap project">
       {/* 1. Hero */}
       <header className="hero">
-        <Link to="/#projects" className="back">← All projects</Link>
+        <Link to="/projects" className="back">← All projects</Link>
         {project.timeline && <p className="meta">{project.timeline}</p>}
         <h1>{project.title}</h1>
         <p className="lead">{project.tagline}</p>
@@ -186,7 +186,7 @@ export default function ProjectPage() {
             <span>← Previous</span>
             <strong>{prev.title}</strong>
           </Link>
-          <Link to="/#projects" className="all">All projects</Link>
+          <Link to="/projects" className="all">All projects</Link>
           <Link to={`/projects/${next.slug}`} className="next">
             <span>Next →</span>
             <strong>{next.title}</strong>
