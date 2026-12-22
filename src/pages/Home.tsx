@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import Icon from '../components/Icon'
 import Rich from '../components/Rich'
 import { Papers, ProjectGrid, Rows, Section } from '../components/Cv'
 import { profile } from '../data/profile'
@@ -24,15 +25,14 @@ export default function Home() {
         </div>
         <aside className="profile-side" aria-label="Photo and links">
           {profile.photo && <img className="photo" src={`${import.meta.env.BASE_URL}${profile.photo}`} alt={profile.name} />}
-          <p className="side-email"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
-          <p className="side-links">
-            {profile.links.filter((l) => l.icon !== 'email').map((l, i) => (
-              <span key={l.href}>
-                {i > 0 && <span className="sep" aria-hidden="true">|</span>}
-                <a href={l.href} target="_blank" rel="noreferrer">{l.label === 'Google Scholar' ? 'Scholar' : l.label}</a>
-              </span>
+          <div className="social-icons">
+            {profile.links.map((l) => (
+              <a key={l.href} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" aria-label={l.label} title={l.label}>
+                <Icon name={l.icon} />
+              </a>
             ))}
-          </p>
+          </div>
+          <p className="side-email"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
         </aside>
       </section>
 
