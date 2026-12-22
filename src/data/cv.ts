@@ -38,29 +38,29 @@ export const about = [
 
 export const research: Entry[] = [
   {
-    when: '2027–',
+    when: '2026–',
     title: 'Clinical motion capture',
-    sub: 'Research Assistant · [Stanford Neurosurgery](https://med.stanford.edu/neurosurgery.html) and [CHARM Lab](https://charm.stanford.edu/)',
+    sub: 'Prof. Ashwin Ramayya and [Prof. Allison Okamura](https://profiles.stanford.edu/allison-okamura) · [Stanford Neurosurgery](https://med.stanford.edu/neurosurgery.html), [Wu Tsai Neurosciences Institute](https://neuroscience.stanford.edu/)',
     text: 'Building full-stack motion capture and data pipelines that assess neurological state from patient kinematics and video, covering both ambient movement and evoked motor responses. Improving BLE interfaces and multi-sensor synchronization so capture keeps up with throughput in active clinical settings.',
   },
   {
     when: '2026',
     title: 'Zipper Robot: human motion characterization',
-    sub: 'ML Research Engineer · [CHARM Lab](https://charm.stanford.edu/), [Stanford Robotics Center](https://src.stanford.edu/)',
+    sub: '[Prof. Allison Okamura](https://profiles.stanford.edu/allison-okamura) · [CHARM Lab](https://charm.stanford.edu/), Stanford',
     text: 'Measuring upper-body motion during donning and doffing, when the garment occludes the joints being tracked. Built a 13-camera OptiTrack pipeline (100 Hz) with a custom 25-marker upper-body skeleton, synchronized it with Movella DOT IMUs, and wrote Python tools for joint angles, filtering and IMU-based gap filling. Validated markerless OpenCap against OptiTrack: r up to 0.96 for shoulder elevation, but 23 to 32° error on elbow and shoulder angles. Iterating on the garment itself (a tulle top over a taped suit) raised wrist and hand marker visibility from 55% to 85%. Presented to Stanford and the [UPenn GRASP Lab](https://www.grasp.upenn.edu/); IROS 2027 submission in preparation.',
     project: 'zipper-robot',
   },
   {
     when: '2025–26',
     title: 'Voice-actuated bionic hand',
-    sub: 'Project Lead, undergraduate capstone · Delhi',
+    sub: 'Undergraduate thesis project',
     text: 'A 3D-printed, tendon-driven prosthetic hand designed in SolidWorks from anthropometric data, with servo actuation and calibrated angular control on an Arduino executing open, fist, pinch and half-flexion grasps. Commands travel over a Bluetooth sender-receiver link to a text classifier (TF-IDF + linear SVM) that maps loosely phrased speech to a grasp, reaching 94% accuracy on 1,000+ commands. Validated repeatable actuation without loss of tendon tension and stable grasps across object shapes.',
     project: 'bionic-hand',
   },
   {
     when: '2022–24',
     title: 'Field sensing for hybrid paddy and fish farming',
-    sub: 'Research Lead · [Council of Scientific and Industrial Research (CSIR)](https://www.csir.res.in/)',
+    sub: '[CSIR](https://www.csir.res.in/), Government of India · with Pooja Bhati',
     text: 'Built a field sensing and control system with continuous soil pH, moisture, temperature and dissolved-oxygen monitoring plus automated valve control, to evaluate a paddy and fish hybrid farming model across the Yamuna plains. In trench-based trials against mono-crop baselines over consecutive growing cycles, the hybrid model delivered four times the fish yield.',
   },
 ]
