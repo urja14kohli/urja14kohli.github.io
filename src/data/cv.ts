@@ -47,7 +47,7 @@ export const research: Entry[] = [
   {
     when: '2026',
     title: 'Zipper Robot: human motion characterization',
-    sub: '[Prof. Allison Okamura](https://profiles.stanford.edu/allison-okamura) · [CHARM Lab](https://charm.stanford.edu/), Stanford',
+    sub: '[Prof. Allison Okamura](https://profiles.stanford.edu/allison-okamura) · [CHARM Lab](https://charm.stanford.edu/), [Stanford Robotics Center](https://src.stanford.edu/)',
     text: 'Measuring upper-body motion during donning and doffing, when the garment occludes the joints being tracked. Built a 13-camera OptiTrack pipeline (100 Hz) with a custom 25-marker upper-body skeleton, synchronized it with Movella DOT IMUs, and wrote Python tools for joint angles, filtering and IMU-based gap filling. Validated markerless OpenCap against OptiTrack: r up to 0.96 for shoulder elevation, but 23 to 32° error on elbow and shoulder angles. Iterating on the garment itself (a tulle top over a taped suit) raised wrist and hand marker visibility from 55% to 85%. Presented to Stanford and the [UPenn GRASP Lab](https://www.grasp.upenn.edu/); IROS 2027 submission in preparation.',
     project: 'zipper-robot',
   },
