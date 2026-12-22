@@ -8,6 +8,8 @@ export type Entry = {
   /** Second line: role, place. */
   sub?: string
   text?: string
+  /** Link for the title. */
+  href?: string
   /** Internal project slug, renders as "Project page →". */
   project?: string
   links?: { label: string; href: string }[]
@@ -25,9 +27,9 @@ export type Paper = {
 const m = (path: string) => `${import.meta.env.BASE_URL}media/${path}`
 
 export const about = [
-  'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab at the Stanford Robotics Center on human motion capture, measuring how people move when clothing hides the joints we want to track. Starting January 2027, I’m also working with Stanford Neurosurgery on motion capture pipelines that assess neurological state from patient kinematics and video.',
+  'I’m a first-year master’s student in [Management Science and Engineering](https://msande.stanford.edu/) at Stanford. I work with [Prof. Allison Okamura](https://profiles.stanford.edu/allison-okamura) in the [CHARM Lab](https://charm.stanford.edu/) at the [Stanford Robotics Center](https://src.stanford.edu/) on human motion capture, measuring how people move when clothing hides the joints we want to track. Starting January 2027, I’m also working with [Stanford Neurosurgery](https://med.stanford.edu/neurosurgery.html) on motion capture pipelines that assess neurological state from patient kinematics and video.',
   'My research interests are in wearable sensing, human motion and robot manipulation, and more broadly in systems where sensors, mechanisms and learned models work together with people.',
-  'Before Stanford, I studied Mechatronics Engineering in Delhi, where I led the development of a voice-controlled, tendon-driven bionic hand, and worked as a Research Lead at CSIR on field sensing systems for hybrid farming. I also co-founded Sonetz, a B2B platform for agentic AI products.',
+  'Before Stanford, I studied Mechatronics Engineering in Delhi, where I led the development of a [voice-controlled, tendon-driven bionic hand](/projects/bionic-hand), and worked as a Research Lead at [CSIR](https://www.csir.res.in/) on field sensing systems for hybrid farming. I also co-founded Sonetz, a B2B platform for agentic AI products.',
   'Always happy to talk about robots, sensing, or anything on this page.',
 ]
 
@@ -35,14 +37,14 @@ export const research: Entry[] = [
   {
     when: '2027–',
     title: 'Clinical motion capture',
-    sub: 'Research Assistant · Stanford Neurosurgery and CHARM Lab',
+    sub: 'Research Assistant · [Stanford Neurosurgery](https://med.stanford.edu/neurosurgery.html) and [CHARM Lab](https://charm.stanford.edu/)',
     text: 'Building full-stack motion capture and data pipelines that assess neurological state from patient kinematics and video, covering both ambient movement and evoked motor responses. Improving BLE interfaces and multi-sensor synchronization so capture keeps up with throughput in active clinical settings.',
   },
   {
     when: '2026',
     title: 'Zipper Robot: human motion under clothing',
-    sub: 'ML Research Engineer · CHARM Lab, Stanford Robotics Center',
-    text: 'Measuring upper-body motion during donning and doffing, when the garment occludes the joints being tracked. Built a 13-camera OptiTrack pipeline (100 Hz) with a custom 25-marker upper-body skeleton, synchronized it with Movella DOT IMUs, and wrote Python tools for joint angles, filtering and IMU-based gap filling. Validated markerless OpenCap against OptiTrack: r up to 0.96 for shoulder elevation, but 23 to 32° error on elbow and shoulder angles. Iterating on the garment itself (a tulle top over a taped suit) raised wrist and hand marker visibility from 55% to 85%. Presented to Stanford and the UPenn GRASP Lab; IROS 2027 submission in preparation.',
+    sub: 'ML Research Engineer · [CHARM Lab](https://charm.stanford.edu/), [Stanford Robotics Center](https://src.stanford.edu/)',
+    text: 'Measuring upper-body motion during donning and doffing, when the garment occludes the joints being tracked. Built a 13-camera OptiTrack pipeline (100 Hz) with a custom 25-marker upper-body skeleton, synchronized it with Movella DOT IMUs, and wrote Python tools for joint angles, filtering and IMU-based gap filling. Validated markerless OpenCap against OptiTrack: r up to 0.96 for shoulder elevation, but 23 to 32° error on elbow and shoulder angles. Iterating on the garment itself (a tulle top over a taped suit) raised wrist and hand marker visibility from 55% to 85%. Presented to Stanford and the [UPenn GRASP Lab](https://www.grasp.upenn.edu/); IROS 2027 submission in preparation.',
     project: 'zipper-robot',
   },
   {
@@ -55,7 +57,7 @@ export const research: Entry[] = [
   {
     when: '2022–24',
     title: 'Field sensing for hybrid paddy and fish farming',
-    sub: 'Research Lead · Council of Scientific and Industrial Research (CSIR), New Delhi',
+    sub: 'Research Lead · [Council of Scientific and Industrial Research (CSIR)](https://www.csir.res.in/), New Delhi',
     text: 'Built a field sensing and control system with continuous soil pH, moisture, temperature and dissolved-oxygen monitoring plus automated valve control, to evaluate a paddy and fish hybrid farming model across the Yamuna plains. In trench-based trials against mono-crop baselines over consecutive growing cycles, the hybrid model delivered four times the fish yield.',
   },
 ]
@@ -100,6 +102,7 @@ export const experience: Entry[] = [
   {
     when: '2026',
     title: 'Stanford Department of Electrical Engineering',
+    href: 'https://ee.stanford.edu/',
     sub: 'Course Assistant, EE 186 / CS 140M: Introduction to Embedded Systems',
     text: 'Graded STM32 (ARM Cortex-M) labs and homework on GPIO, interrupts, timers, PWM, UART, SPI and I2C, in C and assembly. Ran lab run-throughs and debugged students’ embedded C with oscilloscopes and logic analyzers, from GPIO bring-up to I2C sensor interfacing.',
   },
@@ -112,12 +115,14 @@ export const experience: Entry[] = [
   {
     when: '2025–26',
     title: 'Tmaker',
+    href: 'https://www.tmaker.io/',
     sub: 'Product & Growth Associate · Paris, France',
     text: 'GTM and business operations across a 4-product B2B SaaS portfolio with $1M+ ARR and 20K+ users. Led a churn teardown on SuperX with five prioritized product recommendations, and built RedditReady, a RAG tool, in 24 hours.',
   },
   {
     when: '2025–26',
     title: 'Deccan AI',
+    href: 'https://www.deccan.ai/',
     sub: 'Applied AI Analyst · Remote',
     text: 'Assessed 800+ LLM outputs for reasoning, instruction adherence and safety compliance, and red-teamed models with adversarial prompts, documenting failure modes for RLHF post-training.',
   },
@@ -127,7 +132,8 @@ export const education: Entry[] = [
   {
     when: '2026–28',
     title: 'Stanford University',
-    sub: 'MS, Management Science and Engineering',
+    href: 'https://www.stanford.edu/',
+    sub: 'MS, [Management Science and Engineering](https://msande.stanford.edu/)',
     text: 'Coursework: Machine Programming (CS 329M), Decision Making under Uncertainty (CS 238), Investment Science (MS&E 245A). Expected June 2028.',
   },
   {
@@ -147,7 +153,7 @@ export const awards: Entry[] = [
 ]
 
 export const leadership: Entry[] = [
-  { when: '2026–', title: 'Stanford Founders', sub: 'Vice President', text: 'Graduate founder community of 1,200+ students across Stanford’s seven schools.' },
+  { when: '2026–', title: 'Stanford Founders', href: 'https://www.stanfordfounders.com/', sub: 'Vice President', text: 'Graduate founder community of 1,200+ students across Stanford’s seven schools.' },
   { when: '2025–26', title: '180 Degrees Consulting', sub: 'Client Relations Director', text: 'Led client acquisition for 45 consultants; the portfolio grew 30%.' },
   { when: '2022–25', title: 'Enactus', sub: 'President', text: 'Led a 60-member chapter across two social ventures generating $30,000+ annually.' },
 ]

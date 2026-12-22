@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import ProjectCard from '../components/ProjectCard'
 import Icon from '../components/Icon'
+import Rich from '../components/Rich'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
 import { about, awards, education, experience, featuredProjects, leadership, papers, research, type Entry } from '../data/cv'
@@ -22,9 +23,9 @@ function Rows({ items }: { items: Entry[] }) {
         <li key={e.title + e.when} className="row">
           <span className="row-when">{e.when}</span>
           <div className="row-body">
-            <h3>{e.title}</h3>
-            {e.sub && <p className="row-sub">{e.sub}</p>}
-            {e.text && <p className="row-text">{e.text}</p>}
+            <h3>{e.href ? <a className="title-link" href={e.href} target="_blank" rel="noreferrer">{e.title}</a> : e.title}</h3>
+            {e.sub && <p className="row-sub"><Rich text={e.sub} /></p>}
+            {e.text && <p className="row-text"><Rich text={e.text} /></p>}
             {e.project && (
               <Link className="row-link" to={`/projects/${e.project}`}>Project page →</Link>
             )}
@@ -56,7 +57,7 @@ export default function Home() {
           <p className="affil">{profile.affiliation}</p>
         </header>
         <div className="about">
-          {about.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+          {about.map((p) => <p key={p.slice(0, 20)}><Rich text={p} /></p>)}
         </div>
         <aside className="profile-side" aria-label="Photo and links">
           {profile.photo && <img className="photo" src={`${import.meta.env.BASE_URL}${profile.photo}`} alt={profile.name} />}
