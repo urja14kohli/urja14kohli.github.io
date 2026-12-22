@@ -51,12 +51,12 @@ export default function Home() {
   return (
     <div className="wrap home">
       <section id="about" className="hero-cv">
-        <div className="hero-text">
+        <header className="hero-head">
           <h1 className="hero-name">{profile.name}</h1>
           <p className="affil">{profile.affiliation}</p>
-          <div className="about">
-            {about.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
-          </div>
+        </header>
+        <div className="about">
+          {about.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
         </div>
         <aside className="profile-side" aria-label="Photo and links">
           {profile.photo && <img className="photo" src={`${import.meta.env.BASE_URL}${profile.photo}`} alt={profile.name} />}
