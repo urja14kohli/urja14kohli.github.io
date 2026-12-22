@@ -99,13 +99,6 @@ export const papers: Paper[] = [
       { label: 'project', href: '/projects/conversational-ai' },
     ],
   },
-  {
-    short: 'Conf. 2024',
-    venue: 'International Conference on Advancing Software and Computing Technologies · 2024 (accepted)',
-    title: 'Pattern Recognition: An Overview to Text, Image and Sound Processing',
-    authors: ['Urja Kohli', 'Arun Sharma'],
-    links: [],
-  },
 ]
 
 /** Projects shown as cards, in this order. Papers above already cover conversational-ai. */
