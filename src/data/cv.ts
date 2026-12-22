@@ -157,7 +157,6 @@ export const education: Entry[] = [
     title: 'Stanford University',
     href: 'https://www.stanford.edu/',
     sub: 'MS in Management Science and Engineering',
-    text: 'Expected June 2028.',
   },
   {
     when: '2022–26',
