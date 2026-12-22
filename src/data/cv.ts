@@ -31,9 +31,9 @@ export type Paper = {
 const m = (path: string) => `${import.meta.env.BASE_URL}media/${path}`
 
 export const about = [
-  'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab on human motion characterization: tracking upper-body kinematics while a person dresses, when the garment hides the very joints we want to measure, by fusing optical motion capture, wearable IMUs and markerless video. From January 2027, I’m also building motion capture pipelines with Stanford Neurosurgery that estimate neurological state from patient kinematics.',
-  'I also co-founded Sonetz, where we built agentic LLM products for enterprise workflows and took them from customer discovery to containerized deployment with automated regression testing.',
-  'Before Stanford, I studied Mechatronics Engineering in Delhi. I led the design of a tendon-driven bionic hand that maps free-form voice commands to grasps with a TF-IDF and linear SVM classifier, and at CSIR I built field sensing and automated valve control for hybrid paddy and fish farming. I also received the CSIR Invention Title, conferred by the Prime Minister of India. More on my [research](/research) and [projects](/projects).',
+  'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab on human motion characterization, using motion capture and wearable IMUs to track how people move while dressing. From January 2027, I’m also working with Stanford Neurosurgery on motion capture for neurological assessment.',
+  'Before Stanford I co-founded Sonetz, a B2B platform for agentic AI products. I studied Mechatronics Engineering in Delhi, where I built a voice-controlled bionic hand, led field sensing research at CSIR and received the CSIR Invention Title from the Prime Minister of India.',
+  'I’m broadly interested in neurotechnology and wearables for medicine. More on my [research](/research) and [projects](/projects).',
 ]
 
 export const research: Entry[] = [
