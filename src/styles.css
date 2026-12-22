@@ -380,3 +380,4 @@ figcaption { font-size: 14px; color: var(--muted); line-height: 1.45; }
 .profile-side a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .side-links .sep { color: var(--faint); margin: 0 8px; }
 .profile-side { gap: 0; }
+@media (min-width: 901px) { .profile-side { margin-top: -56px; } }
