@@ -40,6 +40,7 @@ export const research: Entry[] = [
   {
     when: '2026–',
     title: 'Clinical motion capture',
+    href: 'https://neuroscience.stanford.edu/our-science/funded-projects/semtana-stimulus-evoked-motion-tracking-automated-neurological-assessment',
     sub: '[Prof. Allison Okamura](https://profiles.stanford.edu/allison-okamura) · [Stanford Neurosurgery](https://med.stanford.edu/neurosurgery.html), [Wu Tsai Neurosciences Institute](https://neuroscience.stanford.edu/)',
     text: 'Building full-stack motion capture and data pipelines that assess neurological state from patient kinematics and video, covering both ambient movement and evoked motor responses. Improving BLE interfaces and multi-sensor synchronization so capture keeps up with throughput in active clinical settings.',
   },
