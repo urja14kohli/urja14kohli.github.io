@@ -2,6 +2,8 @@
 // Facts must match ~/Documents/internship-ops/resumes/facts.md. Do not add a title, number or claim that is not there.
 
 export type Entry = {
+  /** Draw extra attention to this row. */
+  highlight?: boolean
   /** Left column, e.g. "2026" or "2022–24". */
   when: string
   title: string
@@ -29,8 +31,9 @@ export type Paper = {
 const m = (path: string) => `${import.meta.env.BASE_URL}media/${path}`
 
 export const about = [
-  'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab on human motion capture, and from January 2027 with Stanford Neurosurgery on reading neurological state from how patients move.',
-  'Before Stanford, I studied Mechatronics Engineering in Delhi, where I led a team that built a voice-controlled bionic hand and worked as a Research Lead at CSIR on field sensing for hybrid farming. I also co-founded Sonetz, a B2B platform for agentic AI products. More on my [research](/research) and [projects](/projects).',
+  'I’m a first-year master’s student in Management Science and Engineering at Stanford. I work with Prof. Allison Okamura in the CHARM Lab on human motion characterization, and from January 2027 with Stanford Neurosurgery on reading neurological state from how patients move.',
+  'I also co-founded Sonetz, a B2B AI company where we shipped four agentic products to 15 enterprise clients, backed by $600K+ in compute from NVIDIA, Intel, AWS, Microsoft and Google.',
+  'Before Stanford, I studied Mechatronics Engineering in Delhi, where I led a team that built a [voice-controlled bionic hand](/projects/bionic-hand) and worked as a Research Lead at CSIR on field sensing for hybrid farming. I received the CSIR Invention Title from the Prime Minister of India. More on my [research](/research) and [projects](/projects).',
 ]
 
 export const research: Entry[] = [
@@ -42,7 +45,7 @@ export const research: Entry[] = [
   },
   {
     when: '2026',
-    title: 'Zipper Robot: human motion under clothing',
+    title: 'Zipper Robot: human motion characterization',
     sub: 'ML Research Engineer · [CHARM Lab](https://charm.stanford.edu/), [Stanford Robotics Center](https://src.stanford.edu/)',
     text: 'Measuring upper-body motion during donning and doffing, when the garment occludes the joints being tracked. Built a 13-camera OptiTrack pipeline (100 Hz) with a custom 25-marker upper-body skeleton, synchronized it with Movella DOT IMUs, and wrote Python tools for joint angles, filtering and IMU-based gap filling. Validated markerless OpenCap against OptiTrack: r up to 0.96 for shoulder elevation, but 23 to 32° error on elbow and shoulder angles. Iterating on the garment itself (a tulle top over a taped suit) raised wrist and hand marker visibility from 55% to 85%. Presented to Stanford and the [UPenn GRASP Lab](https://www.grasp.upenn.edu/); IROS 2027 submission in preparation.',
     project: 'zipper-robot',
@@ -69,7 +72,7 @@ export const papers: Paper[] = [
     title: 'Systematic Review of Anthropomorphic 3D Printed Bionic Hands',
     authors: ['Urja Kohli', 'Shagata Chanda', 'Kritika Gandhi', 'Charu Nigam', 'Aditi Surya Kamal', 'Pooja Bhati'],
     note: 'Reviews 3D-printed anthropomorphic hands: PLA–TPU blends are the most common material, and small servos deliver enough output to grip without overheating or excess power draw.',
-    thumb: m('bionic-hand/prototype.jpg'),
+    thumb: m('bionic-hand/object-grasping.jpg'),
     links: [{ label: 'DOI', href: 'https://doi.org/10.4028/p-Oz1Ok0' }],
   },
   {
@@ -110,7 +113,7 @@ export const experience: Entry[] = [
     title: 'CHARM Lab, Stanford Robotics Center',
     href: 'https://charm.stanford.edu/',
     sub: 'Graduate Researcher · Prof. Allison M. Okamura',
-    text: 'Upper-body motion capture under clothing with OptiTrack, IMUs and OpenCap. From January 2027, Research Assistant on a clinical motion capture project with Stanford Neurosurgery.',
+    text: 'Human motion characterization for the Zipper Robot, with OptiTrack, IMUs and OpenCap. From January 2027, Research Assistant on a clinical motion capture project with Stanford Neurosurgery.',
   },
   {
     when: '2026',
@@ -165,8 +168,8 @@ export const education: Entry[] = [
 ]
 
 export const awards: Entry[] = [
+  { when: '2023', title: 'CSIR Invention Title', sub: 'Conferred by the Prime Minister of India', text: 'All India Rank 3 of 200K+ proposals.', highlight: true },
   { when: '2024, 25', title: 'Nutanix Spark Scholar', text: 'Only two-time recipient worldwide; 0.55% acceptance rate.' },
-  { when: '2023', title: 'CSIR Invention Title', text: 'Conferred by the Prime Minister of India. All India Rank 3 of 200K+ proposals.' },
   { when: '2026', title: 'Zafin Aspire & Achieve Global Merit Scholar', text: '1 of 8 globally, for excellence in computer science.' },
   { when: '2026', title: 'K.C. Mahindra Scholar & J.N. Tata Scholar', text: 'Two of India’s most competitive national merit awards.' },
   { when: '2026', title: 'Global Finalist, HSBC India Business Case Programme', text: 'University of Hong Kong. Top 24 of 8,000+ teams.' },
@@ -174,6 +177,6 @@ export const awards: Entry[] = [
 
 export const leadership: Entry[] = [
   { when: '2026–', title: 'Stanford Founders', href: 'https://www.stanfordfounders.com/', sub: 'Vice President' },
-  { when: '2025–26', title: '180 Degrees Consulting', sub: 'Client Relations Director' },
-  { when: '2022–25', title: 'Enactus', sub: 'President' },
+  { when: '2025–26', title: '180 Degrees Consulting', href: 'https://www.180dc.org/', sub: 'Client Relations Director' },
+  { when: '2022–25', title: 'Enactus', href: 'https://enactus.org/', sub: 'President' },
 ]

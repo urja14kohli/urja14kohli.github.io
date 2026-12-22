@@ -22,7 +22,7 @@ export function Rows({ items }: { items: Entry[] }) {
   return (
     <ol className="rows">
       {items.map((e) => (
-        <li key={e.title + e.when} className="row">
+        <li key={e.title + e.when} className={e.highlight ? 'row row-highlight' : 'row'}>
           <span className="row-when">{e.when}</span>
           <div className="row-body">
             <h3>{e.href ? <a className="title-link" href={e.href} target="_blank" rel="noreferrer">{e.title}</a> : e.title}</h3>

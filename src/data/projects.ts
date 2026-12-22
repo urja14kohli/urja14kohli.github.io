@@ -59,7 +59,7 @@ export const projects: Project[] = [
   // ================================================================ Zipper Robot
   {
     slug: 'zipper-robot',
-    title: 'Zipper Robot: Human Motions',
+    title: 'Zipper Robot: Human Motion Characterization',
     tagline:
       'Measuring how the arms and trunk move while a person puts on or takes off a top, when the garment hides the very joints we want to track.',
     kind: 'Research',
