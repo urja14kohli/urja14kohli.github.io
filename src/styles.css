@@ -397,3 +397,14 @@ figcaption { font-size: 14px; color: var(--muted); line-height: 1.45; }
 }
 .inline-link:hover, .title-link:hover, .profile-side a:hover, .row-sub a:hover, .row-text a:hover, .about a:hover,
 .inline-link:focus-visible, .title-link:focus-visible { color: var(--accent); text-decoration: none; }
+
+/* Hover: a solid red box with light text, like Vedang's black highlight. */
+.inline-link, .title-link, .row-sub a, .row-text a, .about a {
+  padding: 1px 3px; margin: -1px -3px; border-radius: 2px;
+  transition: background-color .12s, color .12s;
+}
+.inline-link:hover, .title-link:hover, .row-sub a:hover, .row-text a:hover, .about a:hover,
+.inline-link:focus-visible, .title-link:focus-visible {
+  background: var(--accent); color: #fff; outline: none;
+}
+a:focus:not(:focus-visible) { outline: none; }
