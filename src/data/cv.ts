@@ -69,7 +69,7 @@ export const research: Entry[] = [
 export const papers: Paper[] = [
   {
     short: 'ICAMDM 2025',
-    venue: 'ICAMDM 2025 · International Conference on Advances in Materials, Design and Manufacturing · published in Key Engineering Materials, Vol. 1058 (2026)',
+    venue: 'Key Engineering Materials, Vol. 1058 · 2026',
     title: 'Systematic Review of Anthropomorphic 3D Printed Bionic Hands',
     authors: ['Urja Kohli', 'Shagata Chanda', 'Kritika Gandhi', 'Charu Nigam', 'Aditi Surya Kamal', 'Pooja Bhati'],
     note: 'Reviews 3D-printed anthropomorphic hands: PLA–TPU blends are the most common material, and small servos deliver enough output to grip without overheating or excess power draw.',
