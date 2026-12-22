@@ -4,7 +4,7 @@ import ProjectCard from '../components/ProjectCard'
 import Icon from '../components/Icon'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
-import { about, now, awards, education, experience, featuredProjects, leadership, news, papers, research, type Entry } from '../data/cv'
+import { about, awards, education, experience, featuredProjects, leadership, news, papers, research, type Entry } from '../data/cv'
 
 function Section({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
@@ -57,24 +57,17 @@ export default function Home() {
           <div className="about">
             {about.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
           </div>
-          <div className="contact-row">
+        </div>
+        <aside className="profile-side" aria-label="Photo and links">
+          {profile.photo && <img className="photo" src={`${import.meta.env.BASE_URL}${profile.photo}`} alt={profile.name} />}
+          <div className="social-icons">
             {profile.links.map((l) => (
-              <a key={l.href} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+              <a key={l.href} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" aria-label={l.label} title={l.label}>
                 <Icon name={l.icon} />
-                <span>{l.label}</span>
               </a>
             ))}
           </div>
-        </div>
-        <aside className="now-card" aria-label="Now">
-          {profile.photo && <img className="photo" src={`${import.meta.env.BASE_URL}${profile.photo}`} alt={profile.name} />}
-          <div className="now-head">Now</div>
-          <ul className="now-list">
-            {now.map((n) => (
-              <li key={n.k}><span className="now-k">{n.k}</span><span className="now-v">{n.v}</span></li>
-            ))}
-          </ul>
-          <div className="now-foot">Stanford, CA · {profile.email}</div>
+          <p className="side-email">{profile.email}</p>
         </aside>
       </section>
 

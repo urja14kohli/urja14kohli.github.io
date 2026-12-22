@@ -31,13 +31,6 @@ export const about = [
   'Always happy to talk about robots, sensing, or anything on this page.',
 ]
 
-/** The "Now" panel beside the intro. */
-export const now: { k: string; v: string }[] = [
-  { k: 'Research', v: 'Clinical motion capture with Stanford Neurosurgery and the CHARM Lab, from January 2027' },
-  { k: 'Writing', v: 'IROS 2027 submission on tracking human motion under clothing' },
-  { k: 'Interests', v: 'Robot manipulation, wearable sensing, human motion, embodied AI' },
-]
-
 export const news: { when: string; text: string }[] = [
   { when: 'Jan 2027', text: 'Starting as a Research Assistant on a clinical motion capture project with Stanford Neurosurgery and the CHARM Lab.' },
   { when: 'Dec 2026', text: 'Doppelgänger (CS 329M): our agent fixed 12 of 12 planted bugs in a 10,000-line app, vs 7 for Claude Code alone.' },
