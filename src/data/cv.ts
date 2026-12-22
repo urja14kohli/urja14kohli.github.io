@@ -60,7 +60,7 @@ export const research: Entry[] = [
   {
     when: '2022–24',
     title: 'Field sensing for hybrid paddy and fish farming',
-    sub: 'Research Lead · [Council of Scientific and Industrial Research (CSIR)](https://www.csir.res.in/), New Delhi',
+    sub: 'Research Lead · [Council of Scientific and Industrial Research (CSIR)](https://www.csir.res.in/)',
     text: 'Built a field sensing and control system with continuous soil pH, moisture, temperature and dissolved-oxygen monitoring plus automated valve control, to evaluate a paddy and fish hybrid farming model across the Yamuna plains. In trench-based trials against mono-crop baselines over consecutive growing cycles, the hybrid model delivered four times the fish yield.',
   },
 ]
@@ -153,7 +153,7 @@ export const experience: Entry[] = [
     when: '2022–24',
     title: 'Council of Scientific and Industrial Research (CSIR)',
     href: 'https://www.csir.res.in/',
-    sub: 'Research Lead · New Delhi',
+    sub: 'Research Lead',
     text: 'Field sensing and automated valve control to evaluate hybrid paddy and fish farming, which gave four times the fish yield of mono-crop baselines.',
   },
 ]
