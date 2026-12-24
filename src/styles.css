@@ -408,3 +408,10 @@ figcaption { font-size: 14px; color: var(--muted); line-height: 1.45; }
   background: var(--accent); color: #fff; outline: none;
 }
 a:focus:not(:focus-visible) { outline: none; }
+
+/* Research links: plain straight underline so they read as links. */
+.row-sub a, .row-text a {
+  text-decoration: underline; text-decoration-style: solid;
+  text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.row-sub a:hover, .row-text a:hover { text-decoration: none; }

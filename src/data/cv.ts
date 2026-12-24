@@ -40,14 +40,14 @@ export const research: Entry[] = [
   {
     when: '2026–',
     title: 'Clinical motion capture',
-    sub: 'Prof. Allison Okamura · [Stanford Neurosurgery, Wu Tsai Neurosciences Institute](https://neuroscience.stanford.edu/our-science/funded-projects/semtana-stimulus-evoked-motion-tracking-automated-neurological-assessment)',
+    sub: '[Prof. Allison Okamura](https://profiles.stanford.edu/allison-okamura) · [Stanford Neurosurgery, Wu Tsai Neurosciences Institute](https://neuroscience.stanford.edu/our-science/funded-projects/semtana-stimulus-evoked-motion-tracking-automated-neurological-assessment)',
     text: 'Building full-stack motion capture and data pipelines that assess neurological state from patient kinematics and video, covering both ambient movement and evoked motor responses. Improving BLE interfaces and multi-sensor synchronization so capture keeps up with throughput in active clinical settings.',
   },
   {
     when: '2026',
     title: 'Zipper Robot: human motion characterization',
-    sub: '[Prof. Allison Okamura](https://profiles.stanford.edu/allison-okamura) · [CHARM Lab](https://charm.stanford.edu/), [Stanford Robotics Center](https://src.stanford.edu/)',
-    text: 'Measuring upper-body motion during donning and doffing, when the garment occludes the joints being tracked. Built a 13-camera OptiTrack pipeline (100 Hz) with a custom 25-marker upper-body skeleton, synchronized it with Movella DOT IMUs, and wrote Python tools for joint angles, filtering and IMU-based gap filling. Validated markerless OpenCap against OptiTrack: r up to 0.96 for shoulder elevation, but 23 to 32° error on elbow and shoulder angles. Iterating on the garment itself (a tulle top over a taped suit) raised wrist and hand marker visibility from 55% to 85%. Presented to Stanford and the [UPenn GRASP Lab](https://www.grasp.upenn.edu/); IROS 2027 submission in preparation.',
+    sub: '[Prof. Allison Okamura](https://profiles.stanford.edu/allison-okamura) · [CHARM Lab](https://charm.stanford.edu/), Stanford Robotics Center',
+    text: 'Measuring upper-body motion during donning and doffing, when the garment occludes the joints being tracked. Built a 13-camera OptiTrack pipeline (100 Hz) with a custom 25-marker upper-body skeleton, synchronized it with Movella DOT IMUs, and wrote Python tools for joint angles, filtering and IMU-based gap filling. Validated markerless OpenCap against OptiTrack: r up to 0.96 for shoulder elevation, but 23 to 32° error on elbow and shoulder angles. Iterating on the garment itself (a tulle top over a taped suit) raised wrist and hand marker visibility from 55% to 85%. Built with the [UPenn GRASP Lab](https://www.grasp.upenn.edu/); the project won the Mechanical and Design Award at IROS 2026.',
     project: 'zipper-robot',
   },
   {
