@@ -479,5 +479,11 @@ html[data-theme='dark'] .jaw { --held: #338ced; --empty: #e76624; }
 .flow marker path { fill: var(--faint); stroke: none; }
 .fig .zone { fill: var(--chip); }
 
-/* A video that grows past the text column into the right margin. */
-@media (min-width: 1100px) { .series-body .videos figure.large { width: min(1000px, calc(50vw + 172px)); } }
+/* Big screens: the project list sits at the left edge and the content is centred on the page. */
+@media (min-width: 1100px) {
+  .series { max-width: none; padding: 0 32px; }
+  .series .hero { max-width: 740px; margin: 0 auto; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+  .series-cols { grid-template-columns: minmax(190px, 1fr) minmax(0, 740px) minmax(0, 1fr); gap: 32px; margin-top: 0; border-top: none; }
+  /* The demo video grows past the text, centred as far as the list allows. */
+  .series-body .videos figure.large { width: min(960px, calc(50vw + 338px)); margin-left: calc(-1 * clamp(0px, 50vw - 624px, 110px)); }
+}
