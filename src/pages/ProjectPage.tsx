@@ -55,7 +55,7 @@ function DataTable({ table }: { table: Table }) {
   )
 }
 
-function SectionBody({ section }: { section: Section }) {
+export function SectionBody({ section }: { section: Section }) {
   return (
     <>
       {section.text?.map((t) => <p key={t}>{t}</p>)}

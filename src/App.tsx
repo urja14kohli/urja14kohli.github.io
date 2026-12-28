@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import ProjectPage from './pages/ProjectPage'
+import So101 from './pages/So101'
 import Research from './pages/Research'
 import Projects from './pages/Projects'
 import NotFound from './pages/NotFound'
@@ -51,6 +52,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/research" element={<Research />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/so101-arm" element={<So101 />} />
+          <Route path="/projects/so101-arm/:chapter" element={<So101 />} />
           <Route path="/projects/:slug" element={<ProjectPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

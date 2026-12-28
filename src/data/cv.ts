@@ -102,7 +102,7 @@ export const papers: Paper[] = [
 ]
 
 /** Projects shown as cards, in this order. Papers above already cover conversational-ai. */
-export const featuredProjects = ['zipper-robot', 'pawnzi-scheme', 'bionic-hand', 'doppelganger', 'postweekly', 'olivy']
+export const featuredProjects = ['zipper-robot', 'so101-arm', 'pawnzi-scheme', 'bionic-hand', 'doppelganger', 'postweekly', 'olivy']
 
 /** The three cards shown on the home page. */
 export const homeProjects = ['zipper-robot', 'pawnzi-scheme', 'bionic-hand']

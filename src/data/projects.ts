@@ -56,6 +56,17 @@ export type Project = {
 const p = (slug: string, file: string) => `${import.meta.env.BASE_URL}media/${slug}/${file}`
 
 export const projects: Project[] = [
+  // ================================================================ SO-101 (its page is built from so101.ts)
+  {
+    slug: 'so101-arm',
+    title: 'SO-101 Robot Arm',
+    tagline: 'A series of projects on one low-cost robot arm, from calibration to a learned policy that puts a pen in a mug and retries when it misses.',
+    kind: 'Robotics',
+    timeline: 'Dec 2026 – Present',
+    coverImage: p('so101-arm', 'solo.jpg'),
+    tags: ['Python', 'LeRobot', 'Imitation learning', 'OpenCV'],
+  },
+
   // ================================================================ Zipper Robot
   {
     slug: 'zipper-robot',

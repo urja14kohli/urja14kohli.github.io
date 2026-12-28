@@ -415,3 +415,25 @@ a:focus:not(:focus-visible) { outline: none; }
   text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
 .row-sub a:hover, .row-text a:hover { text-decoration: none; }
+
+/* SO-101 page: list of projects on the left, the open one on the right. */
+.series-cols { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--line); align-items: start; }
+.series-nav { position: sticky; top: calc(var(--nav-h) + 24px); font-size: 14.5px; }
+.series-label { margin: 0 0 10px; font-size: 13px; color: var(--faint); }
+.series-nav ol, .series-nav ul { list-style: none; margin: 0; padding: 0; }
+.series-nav ol > li + li { margin-top: 10px; }
+.series-nav a { color: var(--muted); text-decoration: none; }
+.series-nav a:hover { color: var(--accent); }
+.series-nav a.active { color: var(--ink); font-weight: 600; }
+.series-nav ul { margin: 8px 0 14px; padding-left: 12px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; }
+.series-body h2 { margin-top: 4px; font-size: 26px; }
+.series-summary { margin: 12px 0 0; font-size: 17px; color: var(--muted); }
+.series-body section { padding-top: 36px; scroll-margin-top: calc(var(--nav-h) + 8px); }
+.series-body h3 { font-size: 20px; margin-bottom: 14px; }
+.series-body .videos { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.series-body .videos.single { grid-template-columns: minmax(0, 440px); }
+@media (max-width: 760px) {
+  .series-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .series-nav { position: static; }
+  .series-nav ul { display: none; }
+}
