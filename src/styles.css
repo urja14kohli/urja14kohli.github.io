@@ -431,9 +431,34 @@ a:focus:not(:focus-visible) { outline: none; }
 .series-body section { padding-top: 36px; scroll-margin-top: calc(var(--nav-h) + 8px); }
 .series-body h3 { font-size: 20px; margin-bottom: 14px; }
 .series-body .videos { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
-.series-body .videos.single { grid-template-columns: minmax(0, 440px); }
+.series-body .videos.single { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 760px) {
   .series-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .series-nav { position: static; }
   .series-nav ul { display: none; }
 }
+
+/* Jaw angle chart */
+.jaw { --held: #257de0; --empty: #f47230; margin: 6px 0 0; }
+html[data-theme='dark'] .jaw { --held: #338ced; --empty: #e76624; }
+.jaw-title { font-size: 15px; font-weight: 600; }
+.block-body .jaw-legend { list-style: none; margin: 6px 0 10px; padding: 0; display: flex; flex-flow: row wrap; gap: 4px 20px; font-size: 13.5px; color: var(--muted); }
+.jaw-legend li { display: flex; align-items: center; gap: 8px; }
+.jaw-legend i { width: 16px; height: 2px; background: var(--held); }
+.jaw-legend i.empty { background: var(--empty); }
+.jaw-plot { position: relative; }
+.jaw svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.jaw svg text { font-family: var(--sans); font-size: 12px; fill: var(--muted); }
+.jaw .grid-line { stroke: var(--line); stroke-width: 1; }
+.jaw .limit { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.jaw .trace { fill: none; stroke: var(--held); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; opacity: .85; }
+.jaw .trace.empty { stroke: var(--empty); }
+.jaw .trace.dim { opacity: .2; }
+.jaw circle { fill: var(--held); stroke: var(--bg); stroke-width: 2; }
+.jaw circle.empty { fill: var(--empty); }
+.jaw-tip { position: absolute; pointer-events: none; white-space: nowrap; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 13px; line-height: 1.45; }
+.jaw figcaption { margin-top: 8px; }
+.jaw details { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.jaw summary { cursor: pointer; }
+.jaw details .table-wrap { margin-top: 10px; max-height: 320px; overflow: auto; }
+.block-body .jaw-legend .limit-key { height: 0; background: none; border-top: 1.5px dashed var(--muted); }

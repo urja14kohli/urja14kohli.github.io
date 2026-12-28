@@ -29,7 +29,7 @@ function Videos({ items }: { items: Video[] }) {
     <div className={`videos ${items.length === 1 ? 'single' : ''}`}>
       {items.map((v) => (
         <figure key={v.src} className={v.portrait ? 'portrait' : undefined}>
-          <video controls preload="metadata" playsInline poster={v.poster}>
+          <video controls preload="metadata" playsInline poster={v.poster} autoPlay={v.loop} muted={v.loop} loop={v.loop}>
             <source src={v.src} type="video/mp4" />
           </video>
           {v.caption && <figcaption>{v.caption}</figcaption>}

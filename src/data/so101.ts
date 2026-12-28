@@ -9,7 +9,7 @@ export type Chapter = {
   date: string
   summary: string
   highlights?: { value: string; label: string }[]
-  sections: { id: string; title: string; body: Section }[]
+  sections: { id: string; title: string; body: Section; /** Adds the jaw angle chart under the text. */ jawChart?: boolean }[]
 }
 
 const m = (file: string) => `${import.meta.env.BASE_URL}media/so101-arm/${file}`
@@ -36,16 +36,29 @@ export const chapters: Chapter[] = [
         },
       },
       {
+        id: 'demonstrations', title: '50 demonstrations',
+        body: {
+          text: ['Each demonstration was recorded by moving a second arm by hand while the white arm copied it at 30 Hz. The pen was moved between recordings, and everything else stayed still, so the model had to look at the pen. Each frame stores one camera image, six joint positions and six joint targets.'],
+          videos: [{ src: m('demos.mp4'), poster: m('demos.jpg'), loop: true, caption: 'All 50 demonstrations at once. Each one is stretched or shortened to the same length.' }],
+          figures: [{ src: m('pen-map.jpg'), wide: true, caption: 'Every starting position of the pen, with all 50 first images layered into one.' }],
+        },
+      },
+      {
         id: 'method', title: 'Method',
         body: {
+          figures: [{ src: m('steps.jpg'), wide: true, caption: 'One trial from left to right. Look, reach, grip, lift, carry and release.' }],
           bullets: [
-            'Demonstrations: 50 examples recorded by moving the leader arm by hand, with the pen in a new spot each time. Each frame stores one camera image, six joint positions and six joint targets.',
+            'Hardware: a pre-assembled Seeed Studio SO-101 kit with two arms and one USB camera.',
             'Policy: an ACT model trained for 100,000 steps on an NVIDIA L40S. It plans 100 moves from the image and joint positions, carries out 50, then looks again.',
             'Measured grab: the camera finds the pen on the table and inverse kinematics places the jaws across it. The learned policy then carries the pen to the mug.',
-            'Retry: the jaws stop at about 5° on the pen and about 2° on nothing, so the arm can tell when it missed. It folds back, takes new pictures and tries again.',
             'Safety: speed is capped at 60°/s, the motors run at half torque, and the arm stops if it is blocked.',
           ],
         },
+      },
+      {
+        id: 'noticing-a-miss', title: 'Noticing a miss',
+        jawChart: true,
+        body: { text: ['The arm has no touch sensor, but the gripper motor reports its own angle. When the jaws close on the pen, the pen stops them at about 5°. When the pen slips out, they keep closing. The arm uses this to notice a miss, fold back, take new pictures and try again.'] },
       },
       {
         id: 'results', title: 'Results',
@@ -80,43 +93,6 @@ export const chapters: Chapter[] = [
       {
         id: 'next', title: 'Next steps',
         body: { bullets: ['Let the wrist turn further for pens lying at a flat angle.', 'Record about 50 more demonstrations of the weak spots, retrain, and run a new 20-trial test.'] },
-      },
-    ],
-  },
-  {
-    slug: 'setup-and-teleoperation',
-    title: 'Setup and teleoperation',
-    date: 'Dec 2026',
-    summary: 'Both arms calibrated, and the white follower arm copying the black leader arm as it is moved by hand.',
-    highlights: [
-      { value: '30 Hz', label: 'control loop, with 0 late steps in 5,400' },
-      { value: '0.5–2.2°', label: 'median gap between the two arms, by joint (90 s run)' },
-      { value: '12', label: 'motors checked and calibrated across two arms' },
-    ],
-    sections: [
-      {
-        id: 'demo', title: 'Demo',
-        body: { videos: [{ src: m('teleop.mp4'), poster: m('teleop.jpg'), caption: 'One of the 50 demonstrations. The leader arm is being moved by hand, out of view.' }] },
-      },
-      {
-        id: 'method', title: 'Method',
-        body: {
-          bullets: [
-            'Hardware: a pre-assembled Seeed Studio SO-101 kit with a leader arm on 5 V, a follower arm on 12 V, and one USB camera.',
-            'Motor check: a script reads the position, voltage and temperature of every motor without moving it.',
-            'Calibration: each joint is moved from end to end so that both arms share the same angles.',
-            'Teleoperation: the follower reads the leader’s joints 30 times a second and follows them under a speed limit.',
-          ],
-        },
-      },
-      {
-        id: 'failures', title: 'What was learned',
-        body: {
-          bullets: [
-            'After power-up, every follower motor had a stored target of 0. Switching the motors on could have swung the arm hard, so the program first sets each target to the present position.',
-            'On fast moves the follower fell up to 81° behind because of the speed limit.',
-          ],
-        },
       },
     ],
   },

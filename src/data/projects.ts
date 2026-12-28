@@ -2,7 +2,7 @@
 // To add a project: put its media in public/media/<slug>/ and add one object below.
 
 export type Figure = { src: string; caption?: string; /** Span the full width of the section. */ wide?: boolean }
-export type Video = { src: string; poster?: string; caption?: string; /** Tall phone video. */ portrait?: boolean }
+export type Video = { src: string; poster?: string; caption?: string; /** Tall phone video. */ portrait?: boolean; /** Plays by itself, muted, on repeat. */ loop?: boolean }
 export type Table = { head: string[]; rows: string[][]; caption?: string }
 
 /** A page section: paragraphs, bullets, a table, videos, figures, then optional titled sub-parts. */
@@ -60,7 +60,7 @@ export const projects: Project[] = [
   {
     slug: 'so101-arm',
     title: 'SO-101 Robot Arm',
-    tagline: 'A series of projects on one low-cost robot arm, from calibration to a learned policy that puts a pen in a mug and retries when it misses.',
+    tagline: 'Projects on a low-cost robot arm, starting with a learned policy that puts a pen in a mug and retries when it misses.',
     kind: 'Robotics',
     timeline: 'Dec 2026 – Present',
     coverImage: p('so101-arm', 'solo.jpg'),

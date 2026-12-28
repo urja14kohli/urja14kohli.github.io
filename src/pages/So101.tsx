@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import JawChart from '../components/JawChart'
 import { getProject } from '../data/projects'
 import { chapters } from '../data/so101'
 import NotFound from './NotFound'
@@ -56,7 +57,7 @@ export default function So101() {
           {current.sections.map((s) => (
             <section key={s.id} id={s.id}>
               <h3>{s.title}</h3>
-              <div className="block-body"><SectionBody section={s.body} /></div>
+              <div className="block-body"><SectionBody section={s.body} />{s.jawChart && <JawChart />}</div>
             </section>
           ))}
         </article>
