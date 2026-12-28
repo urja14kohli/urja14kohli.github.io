@@ -2,7 +2,7 @@
 // To add a project: put its media in public/media/<slug>/ and add one object below.
 
 export type Figure = { src: string; caption?: string; /** Span the full width of the section. */ wide?: boolean; /** Keep a wide figure smaller, in pixels. */ maxWidth?: number }
-export type Video = { src: string; poster?: string; caption?: string; /** Tall phone video. */ portrait?: boolean; /** Plays by itself, muted, on repeat. */ loop?: boolean; /** Wider than the text on big screens. */ large?: boolean }
+export type Video = { src: string; poster?: string; caption?: string; /** Tall phone video. */ portrait?: boolean; /** Plays by itself, muted, on repeat. */ loop?: boolean }
 export type Table = { head: string[]; rows: string[][]; caption?: string }
 
 /** A page section: paragraphs, bullets, a table, videos, figures, then optional titled sub-parts. */

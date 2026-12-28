@@ -32,22 +32,20 @@ export default function So101() {
         <ul className="tags">{project.tags?.map((t) => <li key={t}>{t}</li>)}</ul>
       </header>
       <div className="series-cols">
-        <nav className="series-nav" aria-label="SO-101 projects">
-          <p className="series-label">Projects</p>
+        <nav className={`series-nav ${chapters.length === 1 ? 'one' : ''}`} aria-label="SO-101 projects">
           <ol>
-            {chapters.map((c) => (
+            {chapters.map((c, i) => (
               <li key={c.slug}>
-                <Link to={`${BASE}/${c.slug}`} className={c === current ? 'active' : undefined} aria-current={c === current ? 'page' : undefined}>{c.title}</Link>
-                {c === current && (
-                  <ul>{c.sections.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>)}</ul>
-                )}
+                <Link to={`${BASE}/${c.slug}`} className={c === current ? 'active' : undefined} aria-current={c === current ? 'page' : undefined}>
+                  <span>Project {i + 1}</span>{c.title}
+                </Link>
               </li>
             ))}
           </ol>
         </nav>
         <article className="series-body" key={current.slug}>
           <header>
-            <p className="meta">{current.date}</p>
+            <p className="meta">Project {chapters.indexOf(current) + 1} · {current.date}</p>
             <h2>{current.title}</h2>
             <p className="series-summary">{current.summary}</p>
             {current.highlights && (

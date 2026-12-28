@@ -416,27 +416,27 @@ a:focus:not(:focus-visible) { outline: none; }
 }
 .row-sub a:hover, .row-text a:hover { text-decoration: none; }
 
-/* SO-101 page: list of projects on the left, the open one on the right. */
-.series-cols { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--line); align-items: start; }
-.series-nav { position: sticky; top: calc(var(--nav-h) + 24px); font-size: 14.5px; }
-.series-label { margin: 0 0 10px; font-size: 13px; color: var(--faint); }
-.series-nav ol, .series-nav ul { list-style: none; margin: 0; padding: 0; }
-.series-nav ol > li + li { margin-top: 10px; }
-.series-nav a { color: var(--muted); text-decoration: none; }
+/* SO-101 page: content lines up with the top menu, and the list of projects sits in the left margin. */
+.series-cols { margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--line); }
+.series-nav { margin-bottom: 28px; font-size: 14.5px; line-height: 1.4; }
+.series-nav.one { display: none; }
+.series-nav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.series-nav a { display: block; color: var(--muted); text-decoration: none; }
+.series-nav a span { display: block; font-size: 12.5px; color: var(--faint); }
 .series-nav a:hover { color: var(--accent); }
 .series-nav a.active { color: var(--ink); font-weight: 600; }
-.series-nav ul { margin: 8px 0 14px; padding-left: 12px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; }
+.series-nav a.active span { font-weight: 400; }
+@media (min-width: 1240px) {
+  .series-nav, .series-nav.one { display: block; position: fixed; left: 32px; top: calc(var(--nav-h) + 40px); width: calc(50vw - 460px - 56px); max-width: 180px; margin: 0; }
+  .series-nav ol { flex-direction: column; flex-wrap: nowrap; }
+}
+.series-body .block-body > p, .series-body .block-body li, .series-summary { max-width: 800px; }
 .series-body h2 { margin-top: 4px; font-size: 26px; }
 .series-summary { margin: 12px 0 0; font-size: 17px; color: var(--muted); }
 .series-body section { padding-top: 36px; scroll-margin-top: calc(var(--nav-h) + 8px); }
 .series-body h3 { font-size: 20px; margin-bottom: 14px; }
 .series-body .videos { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 .series-body .videos.single { grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 760px) {
-  .series-cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .series-nav { position: static; }
-  .series-nav ul { display: none; }
-}
 
 /* Jaw angle chart */
 .jaw { --held: #257de0; --empty: #f47230; margin: 6px 0 0; }
@@ -479,11 +479,3 @@ html[data-theme='dark'] .jaw { --held: #338ced; --empty: #e76624; }
 .flow marker path { fill: var(--faint); stroke: none; }
 .fig .zone { fill: var(--chip); }
 
-/* Big screens: the project list sits at the left edge and the content is centred on the page. */
-@media (min-width: 1100px) {
-  .series { max-width: none; padding: 0 32px; }
-  .series .hero { max-width: 740px; margin: 0 auto; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
-  .series-cols { grid-template-columns: minmax(190px, 1fr) minmax(0, 740px) minmax(0, 1fr); gap: 32px; margin-top: 0; border-top: none; }
-  /* The demo video grows past the text, centred as far as the list allows. */
-  .series-body .videos figure.large { width: min(960px, calc(50vw + 338px)); margin-left: calc(-1 * clamp(0px, 50vw - 624px, 110px)); }
-}
