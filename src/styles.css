@@ -478,3 +478,6 @@ html[data-theme='dark'] .jaw { --held: #338ced; --empty: #e76624; }
 .flow path { fill: none; stroke: var(--faint); stroke-width: 1.5; }
 .flow marker path { fill: var(--faint); stroke: none; }
 .fig .zone { fill: var(--chip); }
+
+/* A video that grows past the text column into the right margin. */
+@media (min-width: 1100px) { .series-body .videos figure.large { width: min(1000px, calc(50vw + 172px)); } }
