@@ -13,7 +13,7 @@ function Figures({ items }: { items: Figure[] }) {
   return (
     <div className={`figures ${items.length === 1 ? 'single' : ''}`}>
       {items.map((f) => (
-        <figure key={f.src} className={f.wide ? 'wide' : undefined}>
+        <figure key={f.src} className={f.wide ? 'wide' : undefined} style={f.maxWidth ? { maxWidth: f.maxWidth } : undefined}>
           <a href={f.src} {...external}>
             <img src={f.src} alt={f.caption ?? ''} loading="lazy" />
           </a>

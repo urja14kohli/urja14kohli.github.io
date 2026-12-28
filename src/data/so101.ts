@@ -40,7 +40,7 @@ export const chapters: Chapter[] = [
         body: {
           text: ['The hardware is a pre-assembled Seeed Studio SO-101 kit with two arms and one USB camera. Each demonstration was recorded by moving the second arm by hand while the white arm copied it at 30 Hz. The pen was moved between recordings, and everything else stayed still, so the model had to look at the pen. Each frame stores one camera image, six joint positions and six joint targets.'],
           videos: [{ src: m('demos.mp4'), poster: m('demos.jpg'), loop: true, caption: 'All 50 demonstrations at once. Each one is stretched or shortened to the same length.' }],
-          figures: [{ src: m('pen-map.jpg'), wide: true, caption: 'Every starting position of the pen, with all 50 first images layered into one.' }],
+          figures: [{ src: m('pen-map.jpg'), wide: true, maxWidth: 420, caption: 'The 50 starting positions of the pen, layered onto one photo.' }],
         },
       },
       {

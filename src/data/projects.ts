@@ -1,7 +1,7 @@
 // All project content lives here. The home grid and every project page render from this array.
 // To add a project: put its media in public/media/<slug>/ and add one object below.
 
-export type Figure = { src: string; caption?: string; /** Span the full width of the section. */ wide?: boolean }
+export type Figure = { src: string; caption?: string; /** Span the full width of the section. */ wide?: boolean; /** Keep a wide figure smaller, in pixels. */ maxWidth?: number }
 export type Video = { src: string; poster?: string; caption?: string; /** Tall phone video. */ portrait?: boolean; /** Plays by itself, muted, on repeat. */ loop?: boolean }
 export type Table = { head: string[]; rows: string[][]; caption?: string }
 
