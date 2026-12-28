@@ -47,7 +47,11 @@ export default function So101() {
           <header>
             <p className="meta">Project {chapters.indexOf(current) + 1} · {current.date}</p>
             <h2>{current.title}</h2>
-            <p className="series-summary">{current.summary}</p>
+            <p className="lead">{current.summary}</p>
+            <figure className="series-cover">
+              <video src={current.cover.src} poster={current.cover.poster} autoPlay muted loop playsInline controls preload="auto" />
+              <figcaption>{current.cover.caption}</figcaption>
+            </figure>
             {current.highlights && (
               <dl className="highlights">
                 {current.highlights.map((h) => <div key={h.label}><dt>{h.label}</dt><dd>{h.value}</dd></div>)}
@@ -55,8 +59,8 @@ export default function So101() {
             )}
           </header>
           {current.sections.map((s) => (
-            <section key={s.id} id={s.id}>
-              <h3>{s.title}</h3>
+            <section key={s.id} id={s.id} className="block">
+              <h2>{s.title}</h2>
               <div className="block-body"><SectionBody section={s.body} />{s.charts?.map((c) => { const C = CHARTS[c]; return <C key={c} /> })}</div>
             </section>
           ))}

@@ -8,6 +8,8 @@ export type Chapter = {
   title: string
   date: string
   summary: string
+  /** Full-width looping video under the title. */
+  cover: { src: string; poster: string; caption: string }
   highlights?: { value: string; label: string }[]
   sections: { id: string; title: string; body: Section; /** Drawn figures shown under the text. */ charts?: ('loop' | 'jaw' | 'wrist')[] }[]
 }
@@ -20,6 +22,7 @@ export const chapters: Chapter[] = [
     title: 'Pen in a mug',
     date: 'Dec 2026',
     summary: 'An ACT policy trained on 50 teleoperated demonstrations, combined with camera-based grasp planning and gripper feedback so the arm can detect a failed grasp and retry.',
+    cover: { src: m('demos.mp4'), poster: m('demos.jpg'), caption: 'All 50 training demonstrations at once. Each one is stretched or shortened to the same length.' },
     highlights: [
       { value: '13 / 20', label: 'trials ended with the pen in the mug, 11 with no help' },
       { value: '50', label: 'demonstrations recorded by hand (25,766 frames)' },
@@ -39,8 +42,7 @@ export const chapters: Chapter[] = [
         id: 'demonstrations', title: '50 demonstrations',
         body: {
           text: ['The hardware is a pre-assembled Seeed Studio SO-101 kit with two arms and one USB camera. Each demonstration was recorded by moving the second arm by hand while the white arm copied it at 30 Hz. The pen was moved between recordings, and everything else stayed still, so the model had to look at the pen. Each frame stores one camera image, six joint positions and six joint targets.'],
-          videos: [{ src: m('demos.mp4'), poster: m('demos.jpg'), loop: true, caption: 'All 50 demonstrations at once. Each one is stretched or shortened to the same length.' }],
-          figures: [{ src: m('pen-map.jpg'), wide: true, maxWidth: 300, caption: 'The 50 starting positions of the pen, layered onto one photo.' }],
+          figures: [{ src: m('pen-map.jpg'), wide: true, maxWidth: 460, caption: 'The 50 starting positions of the pen, layered onto one photo.' }],
         },
       },
       {

@@ -430,13 +430,12 @@ a:focus:not(:focus-visible) { outline: none; }
   .series-nav, .series-nav.one { display: block; position: fixed; left: 32px; top: calc(var(--nav-h) + 40px); width: calc(50vw - 460px - 56px); max-width: 180px; margin: 0; }
   .series-nav ol { flex-direction: column; flex-wrap: nowrap; }
 }
-.series-body .block-body > p, .series-body .block-body li, .series-summary { max-width: 800px; }
-.series-body h2 { margin-top: 4px; font-size: 26px; }
-.series-summary { margin: 12px 0 0; font-size: 17px; color: var(--muted); }
-.series-body section { padding-top: 36px; scroll-margin-top: calc(var(--nav-h) + 8px); }
-.series-body h3 { font-size: 20px; margin-bottom: 14px; }
+.series-body > header { display: flex; flex-direction: column; gap: 12px; padding-bottom: 48px; }
+.series-body > header h2 { font-size: 30px; }
+.series-cover { margin: 16px 0 0; }
+.series-cover video { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+.series-cover figcaption { margin-top: 8px; }
 .series-body .videos { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
-.series-body .videos.single { grid-template-columns: minmax(0, 1fr); }
 
 /* Jaw angle chart */
 .jaw { --held: #257de0; --empty: #f47230; margin: 6px 0 0; }
@@ -464,8 +463,6 @@ html[data-theme='dark'] .jaw { --held: #338ced; --empty: #e76624; }
 .block-body .jaw-legend .limit-key { height: 0; background: none; border-top: 1.5px dashed var(--muted); }
 
 /* Drawn figures on the SO-101 page */
-.series-body .part { margin-top: 8px; }
-.series-body .part h3 { font-size: 16.5px; margin: 0; }
 .fig { margin: 6px 0 0; }
 .fig-title { font-size: 15px; font-weight: 600; }
 .fig svg { display: block; width: 100%; height: auto; margin-top: 10px; }
