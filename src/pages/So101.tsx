@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import JawChart from '../components/JawChart'
+import { RetryLoop, WristChart } from '../components/PenFigures'
 import { getProject } from '../data/projects'
 import { chapters } from '../data/so101'
 import NotFound from './NotFound'
 import { SectionBody } from './ProjectPage'
 
+const CHARTS = { loop: RetryLoop, jaw: JawChart, wrist: WristChart }
 const BASE = '/projects/so101-arm'
 
 /** One page for the arm, with its projects listed on the left. */
@@ -57,7 +59,7 @@ export default function So101() {
           {current.sections.map((s) => (
             <section key={s.id} id={s.id}>
               <h3>{s.title}</h3>
-              <div className="block-body"><SectionBody section={s.body} />{s.jawChart && <JawChart />}</div>
+              <div className="block-body"><SectionBody section={s.body} />{s.charts?.map((c) => { const C = CHARTS[c]; return <C key={c} /> })}</div>
             </section>
           ))}
         </article>

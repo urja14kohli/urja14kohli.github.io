@@ -462,3 +462,19 @@ html[data-theme='dark'] .jaw { --held: #338ced; --empty: #e76624; }
 .jaw summary { cursor: pointer; }
 .jaw details .table-wrap { margin-top: 10px; max-height: 320px; overflow: auto; }
 .block-body .jaw-legend .limit-key { height: 0; background: none; border-top: 1.5px dashed var(--muted); }
+
+/* Drawn figures on the SO-101 page */
+.series-body .part { margin-top: 8px; }
+.series-body .part h3 { font-size: 16.5px; margin: 0; }
+.fig { margin: 6px 0 0; }
+.fig-title { font-size: 15px; font-weight: 600; }
+.fig svg { display: block; width: 100%; height: auto; margin-top: 10px; }
+.fig svg text { font-family: var(--sans); font-size: 12px; fill: var(--muted); }
+.fig figcaption { margin-top: 8px; }
+.fig-scroll { overflow-x: auto; }
+.flow { min-width: 620px; }
+.flow rect { fill: var(--surface); stroke: var(--line); }
+.fig .flow .name { font-size: 14px; font-weight: 600; fill: var(--ink); }
+.flow path { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+.flow marker path { fill: var(--faint); stroke: none; }
+.fig .zone { fill: var(--chip); }
