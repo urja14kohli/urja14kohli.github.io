@@ -19,7 +19,7 @@ const m = (file: string) => `${import.meta.env.BASE_URL}media/so101-arm/${file}`
 export const chapters: Chapter[] = [
   {
     slug: 'pen-in-mug',
-    title: 'Pen in a mug',
+    title: 'Vision-Guided Robotic Grasping',
     date: 'Dec 2026',
     summary: 'An ACT policy trained on 50 teleoperated demonstrations, combined with camera-based grasp planning and gripper feedback so the arm can detect a failed grasp and retry.',
     cover: { src: m('demos.mp4'), poster: m('demos.jpg'), caption: 'All 50 training demonstrations at once. Each one is stretched or shortened to the same length.' },

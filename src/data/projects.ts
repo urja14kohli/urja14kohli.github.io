@@ -60,7 +60,7 @@ export const projects: Project[] = [
   {
     slug: 'so101-arm',
     title: 'SO-101 Robot Arm',
-    tagline: 'Projects on a low-cost robot arm, starting with a learned policy that puts a pen in a mug and retries when it misses.',
+    tagline: 'Projects on a low-cost robot arm, starting with vision-guided grasping. The arm finds a pen, puts it in a mug and tries again when it misses.',
     kind: 'Robotics',
     timeline: 'Dec 2026 – Present',
     coverImage: p('so101-arm', 'solo.jpg'),
