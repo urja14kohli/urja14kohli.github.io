@@ -2,11 +2,12 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getProject, projects, type Figure, type Links, type Section, type Table, type Video } from '../data/projects'
 import NotFound from './NotFound'
+import { CHARTS } from '../components/InvestmentCharts'
 
 const external = { target: '_blank', rel: 'noreferrer' }
 
 function hasContent(s?: Section): boolean {
-  return !!s && !!(s.text?.length || s.bullets?.length || s.figures?.length || s.videos?.length || s.table || s.parts?.length)
+  return !!s && !!(s.text?.length || s.bullets?.length || s.figures?.length || s.videos?.length || s.table || s.charts?.length || s.parts?.length)
 }
 
 function Figures({ items }: { items: Figure[] }) {
@@ -61,6 +62,7 @@ export function SectionBody({ section }: { section: Section }) {
       {section.text?.map((t) => <p key={t}>{t}</p>)}
       {!!section.bullets?.length && <ul>{section.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
       {section.table && <DataTable table={section.table} />}
+      {section.charts?.map((c) => { const C = CHARTS[c]; return <C key={c} /> })}
       {!!section.videos?.length && <Videos items={section.videos} />}
       {!!section.figures?.length && <Figures items={section.figures} />}
       {section.parts?.map((p) => (
@@ -108,6 +110,7 @@ export default function ProjectPage() {
   const prev = projects[(i - 1 + projects.length) % projects.length]
   const next = projects[(i + 1) % projects.length]
   const links = linkList(project.links)
+  const HeroChart = project.heroChart && CHARTS[project.heroChart]
   const { videos = [], images = [], highlights = [] } = project
 
   return (
@@ -128,7 +131,7 @@ export default function ProjectPage() {
             ))}
           </div>
         )}
-        {project.coverVideo ? (
+        {HeroChart ? <HeroChart /> : project.coverVideo ? (
           <div className="hero-media">
             <video src={project.coverVideo} poster={project.coverImage} autoPlay muted loop playsInline preload="auto" />
           </div>
@@ -146,8 +149,8 @@ export default function ProjectPage() {
 
       {/* 2–8. Content sections, same order on every page */}
       <Block id="overview" title="Overview" section={project.overview} />
-      <Block id="approach" title="Design & Approach" section={project.approach} />
-      <Block id="implementation" title="Build & Implementation" section={project.implementation} />
+      <Block id="approach" title={project.headings?.approach ?? 'Design & Approach'} section={project.approach} />
+      <Block id="implementation" title={project.headings?.implementation ?? 'Build & Implementation'} section={project.implementation} />
       <Block id="results" title="Results" section={project.results} />
       {(videos.length > 0 || images.length > 0) && (
         <section className="block" id="media">

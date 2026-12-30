@@ -1,6 +1,8 @@
 // All project content lives here. The home grid and every project page render from this array.
 // To add a project: put its media in public/media/<slug>/ and add one object below.
 
+import type { ChartName } from '../components/InvestmentCharts'
+
 export type Figure = { src: string; caption?: string; /** Span the full width of the section. */ wide?: boolean; /** Keep a wide figure smaller, in pixels. */ maxWidth?: number }
 export type Video = { src: string; poster?: string; caption?: string; /** Tall phone video. */ portrait?: boolean; /** Plays by itself, muted, on repeat. */ loop?: boolean }
 export type Table = { head: string[]; rows: string[][]; caption?: string }
@@ -12,6 +14,8 @@ export type Section = {
   table?: Table
   videos?: Video[]
   figures?: Figure[]
+  /** Drawn charts, shown under the text and table. */
+  charts?: ChartName[]
   parts?: (Section & { title: string })[]
 }
 
@@ -37,7 +41,11 @@ export type Project = {
   coverImage?: string
   /** Optional muted, looping hero video (coverImage is its poster). */
   coverVideo?: string
+  /** Interactive chart shown in the hero instead of the cover image. */
+  heroChart?: ChartName
   tags?: string[]
+  /** Different headings for this project's sections. */
+  headings?: { approach?: string; implementation?: string }
   /** Headline numbers shown under the hero. */
   highlights?: { value: string; label: string }[]
   overview?: Section
@@ -647,6 +655,134 @@ export const projects: Project[] = [
       github: 'https://github.com/lmcfall13/doppelganger',
       report: p('doppelganger', 'report.pdf'),
     },
+  },
+
+  // ================================================================ Investment simulation
+  {
+    slug: 'investment-simulation',
+    title: 'Investment Portfolio Simulation',
+    tagline:
+      'Eight investment strategies traded on a simulated $1 million account, and a statistical test of whether the result was luck.',
+    kind: 'Quantitative finance',
+    timeline: 'Stanford MS&E 245A · Sep – Nov 2026',
+    coverImage: p('investment-simulation', 'cover.png'),
+    heroChart: 'performance',
+    tags: ['Python', 'Portfolio optimization', 'Factor models', 'Statistics', 'pandas'],
+    highlights: [
+      { value: '−1.15%', label: 'total return, while the S&P 500 (SPY) fell 4.70%' },
+      { value: '2.35%', label: 'maximum drawdown, compared with 11.46% for SPY' },
+      { value: '8', label: 'strategies traded, using 11 orders in 10 funds and stocks' },
+    ],
+    overview: {
+      text: [
+        'The Investment Science class traded in a stock market simulation that uses real prices and virtual money. A new strategy was introduced each week, and every trade needed a reason, supporting data and a condition for getting out.',
+        'The account ended at $988,481. It lost less than the market mainly because about two thirds of it stayed in cash. The larger part of the project was working out where the loss came from, and whether nine weeks can show skill.',
+      ],
+    },
+    headings: { approach: 'Method', implementation: 'Strategies' },
+    approach: {
+      text: ['Each week followed the same steps.'],
+      bullets: [
+        'Thesis: state what the trade is betting on, such as cheap stocks recovering.',
+        'Evidence: test it on historical data, usually ten years of prices.',
+        'Exit rule: write down in advance what would prove the thesis wrong.',
+        'Trade: place the order, about $50,000 for most strategies.',
+        'Check: compare the numbers with primary sources, such as fund fact sheets and company 10-K filings.',
+      ],
+    },
+    implementation: {
+      table: {
+        head: ['Week', 'Strategy', 'Trade', 'Idea behind it'],
+        rows: [
+          ['1', 'Index funds', 'Buy 135 VTI', 'Own the whole US market for a 0.03% fee'],
+          ['2', 'Bonds', 'Buy 735 BND', 'Earn a yield of about 5.2% and offset stock losses'],
+          ['3', 'Short selling', 'Short 384 TLT', 'Long-term interest rates stay high or rise'],
+          ['4', 'Small caps', 'Buy 190 IWM', 'Small companies recover after a weak decade'],
+          ['5', 'Value', 'Buy 225 VTV', 'Pay 19 times earnings instead of about 26 for the S&P 500'],
+          ['6', 'Momentum', 'Buy 140 XLV, short 260 XLC', 'The strongest sector keeps beating the weakest'],
+          ['7', 'Profitability', 'Buy 95 MSFT', 'A 40.3% net margin, compared with 25.5% for its industry'],
+          ['8', 'Mean-variance', 'Buy 74 VTI, 80 GLD, 18 XLE', 'The mix with the best historical return for its risk'],
+          ['9', 'Factor model', 'No trade', 'Measure which bets the portfolio really makes'],
+        ],
+      },
+      parts: [
+        {
+          title: 'Momentum: ranking the sectors',
+          text: ['All 11 S&P sector ETFs were ranked by six-month return. The portfolio bought the strongest, Health Care, and shorted the weakest, Communication Services. The gap between them was 41 percentage points.'],
+          charts: ['sectors'],
+        },
+        {
+          title: 'Mean-variance: when the optimal answer is unusable',
+          text: [
+            'The tangency portfolio is the mix with the highest Sharpe ratio, meaning the most return for each unit of risk. It was estimated from 526 weekly returns of six funds.',
+            'Without limits, the solution put 389% in US stocks and shorted 217% in international stocks, with 11.3 times the invested money in combined positions. Small errors in the estimated returns cause weights this extreme. The version without short positions was traded instead. It splits almost evenly between US stocks and gold, whose correlation was only 0.19.',
+          ],
+          charts: ['weights'],
+        },
+        {
+          title: 'Factor model: what the portfolio was really betting on',
+          text: ['The five largest holdings were regressed on common market factors over 1,232 trading days. Despite five different strategies, the market alone explains 93% of the daily movement, and the other four factors add one percentage point.'],
+          table: {
+            head: ['Factor', 'Loading', 't-statistic', 'Meaning'],
+            rows: [
+              ['Market', '0.716', '43.7', 'Moves about 0.7% when the market moves 1%'],
+              ['Size (SMB)', '0.094', '8.7', 'Slight tilt to small companies'],
+              ['Value (HML)', '0.050', '5.4', 'Slight tilt to cheap stocks'],
+              ['Momentum', '−0.050', '−7.4', 'Slight tilt against recent winners'],
+              ['Technology (XLK)', '0.038', '3.2', 'Small extra exposure to technology'],
+              ['Alpha', '−1.13% a year', '−0.7', 'Not significantly different from zero'],
+            ],
+            caption: 'Daily excess returns, November 2021 to September 2026, using the weights held on November 18, 2026. R² = 0.937.',
+          },
+        },
+      ],
+    },
+    results: {
+      parts: [
+        {
+          title: 'Where the loss came from',
+          text: ['Bonds made the most money, because they held up while stocks fell. Microsoft lost the most. Its profit margins were as strong as the thesis said, but it was bought at the start of a technology sell-off and fell 9.2% in under three weeks.'],
+          charts: ['attribution'],
+        },
+        {
+          title: 'Luck or skill',
+          text: [
+            'The Sharpe ratio was −2.98, lower than the market’s −1.41 even though the portfolio lost less money. The account was so steady (3.7% annual volatility) that a small loss, measured against a 4% risk-free rate, gives a very negative ratio.',
+            'Using the standard error from Lo (2002), the ratio is not significantly different from zero (t = −1.21) or from the market (z = −0.63). It would take about 110 trading days at the same ratio to reach significance, and the simulation had 42.',
+          ],
+          charts: ['luck'],
+        },
+        {
+          title: 'Checking the AI',
+          text: ['Claude helped write the scripts and answered a research question in most weeks. Checking its work against primary sources turned up nine cases that needed correcting. Three examples are below.'],
+          table: {
+            head: ['What the AI said', 'What the source showed'],
+            rows: [
+              ['Nvidia is the largest holding in SPY', 'Apple was the largest, at 8.33%, in the fund’s daily holdings'],
+              ['Costs of shorting TLT, with no mention of dividends', 'The short seller pays them. The account was charged $131.78'],
+              ['The portfolio is neutral on momentum', 'The regression gave −0.050 with a t-statistic of −7.35'],
+            ],
+          },
+        },
+      ],
+    },
+    challenges: {
+      bullets: [
+        'Forty-two trading days in one market period is too short to judge any strategy.',
+        'Cash earned nothing in the simulation. At a 4% rate, the idle cash cost about 0.45% of the account compared with holding Treasury bills.',
+        'Daily returns had fatter tails than the tests assume, so the significance results are approximate.',
+        'The mean-variance and momentum figures come from the same data used to choose the trades, so they look better than future results would.',
+      ],
+    },
+    learnings: {
+      bullets: [
+        'Keep idle cash in short-term Treasury funds. This was the simplest improvement available.',
+        'Give a single stock a smaller position than a fund. Microsoft had the same $51,600 as the index fund.',
+        'Choose exit rules that can trigger in time. The Microsoft rule depended on an earnings report due after the simulation ended.',
+        'Make the short side of a momentum trade smaller, because the weakest stocks often jump the most when the market rebounds.',
+      ],
+    },
+    links: { github: 'https://github.com/urja14kohli/ms-e245a' },
   },
 
   // ================================================================ Conversational AI paper
