@@ -669,9 +669,9 @@ export const projects: Project[] = [
     heroChart: 'performance',
     tags: ['Python', 'Portfolio optimization', 'Factor models', 'Statistics', 'pandas'],
     highlights: [
-      { value: '−1.15%', label: 'total return, while the S&P 500 (SPY) fell 4.70%' },
-      { value: '2.35%', label: 'maximum drawdown, compared with 11.46% for SPY' },
       { value: '8', label: 'strategies traded, using 11 orders in 10 funds and stocks' },
+      { value: '8 of 8', label: 'strategies had a written thesis and exit rule' },
+      { value: '9', label: 'AI errors caught by checking primary sources' },
     ],
     overview: {
       text: [
@@ -707,6 +707,13 @@ export const projects: Project[] = [
       },
       parts: [
         {
+          title: 'Value: reading the 10-K behind the fund',
+          text: [
+            'The value fund’s largest holding was Micron, so its fiscal 2026 10-K was read for risks. Data centers had grown to about 60% of revenue, which means a slowdown in AI data-center construction would hit the company directly.',
+            'Net income had also risen from $8.5 billion to $85.0 billion in one year. A low price-to-earnings ratio based on peak earnings can make a cyclical stock look cheap just before profits fall, which is known as a value trap.',
+          ],
+        },
+        {
           title: 'Momentum: ranking the sectors',
           text: ['All 11 S&P sector ETFs were ranked by six-month return. The portfolio bought the strongest, Health Care, and shorted the weakest, Communication Services. The gap between them was 41 percentage points.'],
           charts: ['sectors'],
@@ -741,7 +748,7 @@ export const projects: Project[] = [
       parts: [
         {
           title: 'Where the loss came from',
-          text: ['Bonds made the most money, because they held up while stocks fell. Microsoft lost the most. Its profit margins were as strong as the thesis said, but it was bought at the start of a technology sell-off and fell 9.2% in under three weeks.'],
+          text: ['The account returned −1.15% while the S&P 500 fund SPY fell 4.70%. Its maximum drawdown was 2.35%, compared with 11.46% for SPY.', 'Bonds made the most money, because they held up while stocks fell. Microsoft lost the most. Its profit margins were as strong as the thesis said, but it was bought at the start of a technology sell-off and fell 9.2% in under three weeks.'],
           charts: ['attribution'],
         },
         {
